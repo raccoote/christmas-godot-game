@@ -1,6 +1,8 @@
-[gd_scene load_steps=221 format=3 uid="uid://b6ci61rjk4tyh"]
+[gd_scene load_steps=224 format=3 uid="uid://b6ci61rjk4tyh"]
 
 [ext_resource type="Texture2D" uid="uid://bcucmkyprq5tf" path="res://art/spritesheet.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bloa0so5qt4qd" path="res://code/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://fj2k2nmgnxiu" path="res://scenes/item.tscn" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_apa73"]
 atlas = ExtResource("1_3vyb7")
@@ -2206,8 +2208,22 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Node2D" type="CharacterBody2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
+size = Vector2(66, 35.833336)
+
+[node name="Player" type="CharacterBody2D"]
+scale = Vector2(6, 6)
+script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_dqkch")
-animation = &"up_27"
+animation = &"idle_4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.0000014, 29.916668)
+shape = SubResource("RectangleShape2D_3vyb7")
+
+[node name="Item" parent="." instance=ExtResource("3_qhqgy")]
+position = Vector2(0, -84)
+scale = Vector2(6, 6)

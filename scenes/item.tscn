@@ -1,0 +1,202 @@
+[gd_scene load_steps=19 format=3 uid="uid://fj2k2nmgnxiu"]
+
+[ext_resource type="Texture2D" uid="uid://bcucmkyprq5tf" path="res://art/spritesheet.png" id="1_4gq7n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xo3q"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d265e"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(176, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gq7n"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(176, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j134a"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(240, 352, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ro5b8"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(160, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vp5n"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(192, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l6h1"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(224, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4387"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(208, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8enn"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(208, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0cwl"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(160, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr48l"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(176, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ytmg"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(224, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34t5m"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(208, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngcwe"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(224, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vljjh"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(192, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6muww"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(192, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vljjh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xo3q")
+}],
+"loop": true,
+"name": &"americano",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d265e")
+}],
+"loop": true,
+"name": &"cappuccino",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gq7n")
+}],
+"loop": true,
+"name": &"caramel",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j134a")
+}],
+"loop": true,
+"name": &"clear",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ro5b8")
+}],
+"loop": true,
+"name": &"coffeebeans",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vp5n")
+}],
+"loop": true,
+"name": &"espresso",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l6h1")
+}],
+"loop": true,
+"name": &"frothedmilk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4387")
+}],
+"loop": true,
+"name": &"latte",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8enn")
+}],
+"loop": true,
+"name": &"matcha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0cwl")
+}],
+"loop": true,
+"name": &"matcha_boba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr48l")
+}],
+"loop": true,
+"name": &"matcha_caramel",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ytmg")
+}],
+"loop": true,
+"name": &"matcha_latte",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34t5m")
+}],
+"loop": true,
+"name": &"matcha_strawberry",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngcwe")
+}],
+"loop": true,
+"name": &"matcha_warm",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vljjh")
+}],
+"loop": true,
+"name": &"milk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6muww")
+}],
+"loop": true,
+"name": &"strawberry",
+"speed": 5.0
+}]
+
+[node name="Item" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_vljjh")
+animation = &"matcha_latte"
