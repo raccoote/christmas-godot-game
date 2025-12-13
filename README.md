@@ -33,6 +33,7 @@ Play as adorable cat characters, craft unique beverages, and experience a mix of
 - coherent storyline->game finish.
 - little jukebox machine where you can change the music or set the volume.
 - upgradable cash mahine, coffee machine. by time needed to use(starting coffee should take 6 seconds at start), by how many players can use it at the same time, and by quality of product. also maybe customizable by color.
+-idk if you should be able to talk to customers, and theyd say stuff like mini puns or compliment/blame your coffee skills.
 
 # Notes for me
 
