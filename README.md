@@ -32,6 +32,7 @@ Play as adorable cat characters, craft unique beverages, and experience a mix of
 - a profile view for every customer. maybe a short description, likes and dislikes, profile photo, stars in a 5 scale of how a loyal customer he is.
 - coherent storyline->game finish.
 - little jukebox machine where you can change the music or set the volume.
+- upgradable cash mahine, coffee machine. by time needed to use(starting coffee should take 6 seconds at start), by how many players can use it at the same time, and by quality of product. also maybe customizable by color.
 
 # Notes for me
 
