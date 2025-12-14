@@ -121,7 +121,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_3l6h1")
 }],
 "loop": true,
-"name": &"frothedmilk",
+"name": &"frothed_milk",
 "speed": 5.0
 }, {
 "frames": [{
@@ -199,4 +199,4 @@ animations = [{
 
 [node name="Item" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_vljjh")
-animation = &"matcha_latte"
+animation = &"frothed_milk"

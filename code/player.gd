@@ -28,8 +28,6 @@ func _physics_process(delta: float) -> void:
 		return
 	if item_animation != item.animation:
 		item.animation = item_animation
-		if item.animation == "clear" :
-			clear_inventory()
 	var dir := get_player_input()
 	velocity = dir * speed
 	_update_animation(dir)
@@ -42,7 +40,8 @@ func give_item(
 	override_animation: String = "",
 	face_dir: int = 0,
 	change_item_immediately : bool = false)-> void:
-		print(inventory)
+		if item_name == "clear" :
+			clear_inventory()
 		if item.sprite_frames.has_animation(item_name):
 			item_animation = item_name
 			if change_item_immediately:

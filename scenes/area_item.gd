@@ -10,12 +10,12 @@ var craft_result := ""
 const RAW_INGREDIENTS := ["milk","caramel","strawberry","matcha","coffeebeans","clear"]
 const RECIPES := {
 	"espresso": ["coffeebeans", "coffeemachine"],
-	"frothedmilk": ["milk", "oven"],
+	"frothed_milk": ["milk", "oven"],
 	"matcha_warm": ["matcha", "oven"],
-	"matcha_latte": ["frothedmilk", "warmatcha"],
+	"matcha_latte": ["frothed_milk", "matcha_warm"],
 	"matcha_caramel": ["matcha_latte", "caramel"],
+	"cappuccino": ["espresso", "frothed_milk"],
 	"americano": ["espresso", "milk"],
-	"cappuccino": ["espresso", "frothedmilk"],
 	#"strawberry_latte": ["milk", "strawberry"],
 	#"marocchino": ["espresso", "milk", "caramel"],
 	#"mocha": ["espresso", "milk", "caramel"],
@@ -79,8 +79,12 @@ func _on_body_exited(body: Node2D) -> void:
 		
 
 func _try_craft(inventory: Array) -> String:
-	var crafted: String = ""
-	for i in range(3):
+	var last_crafted: String = ""
+	var crafted_this_round: bool = true
+	var attempts: int = 0
+	while crafted_this_round and attempts < 3:
+		crafted_this_round = false
+		attempts += 1
 		for result in RECIPES.keys():
 			var ingredients = RECIPES[result].duplicate()
 			for item in inventory:
@@ -90,10 +94,10 @@ func _try_craft(inventory: Array) -> String:
 				for used in RECIPES[result]:
 					inventory.erase(used)
 				inventory.append(result)
-				crafted = result
+				last_crafted = result
+				crafted_this_round = true
 				break
-		if crafted == "":
-			break
-	return crafted
+	return last_crafted
+
 func is_raw_item(item: String) -> bool:
 	return RAW_INGREDIENTS.has(item)
