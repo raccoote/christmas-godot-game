@@ -7,7 +7,7 @@ var players_inside: Array[CharacterBody2D] = []
 var cooldowns := {} # player -> time left
 var craft_result := ""
 
-const RAW_INGREDIENTS := ["milk","caramel","strawberry","matcha","coffeebeans","clear"]
+const RAW_INGREDIENTS := ["milk","caramel","strawberry","matcha","coffeebeans","clear", "ice", "whiskey", "boba"]
 const RECIPES := {
 	"espresso": ["coffeebeans", "coffeemachine"],
 	"frothed_milk": ["milk", "oven"],
@@ -15,8 +15,19 @@ const RECIPES := {
 	"matcha_latte": ["frothed_milk", "matcha_warm"],
 	"matcha_caramel": ["matcha_latte", "caramel"],
 	"cappuccino": ["espresso", "frothed_milk"],
-	"americano": ["espresso", "milk"],
-	#"strawberry_latte": ["milk", "strawberry"],
+	"latte": ["espresso", "milk"],
+	"americano": ["espresso", "ice"],
+	"strawberry_latte": ["iced_latte", "strawberry"],
+	"strawberry_matcha": ["matcha_latte", "strawberry_milk"],
+	"strawberry_milk": ["milk", "strawberry"],
+	"strawberry_smoothie": ["strawberry_milk", "frothed_milk"],
+	"frappe": ["coffeebeans", "ice"],
+	"iced_latte":["americano","milk"],
+	"boba_latte":["iced_latte","boba"],
+	"boba_strawberry":["strawberry_milk","boba"],
+	"boba_matcha":["matcha_latte","boba"]
+	#"irish"
+	#"americano_cocktail"
 	#"marocchino": ["espresso", "milk", "caramel"],
 	#"mocha": ["espresso", "milk", "caramel"],
 	#"irish_coffee": ["espresso", "milk", "caramel"],
@@ -58,6 +69,15 @@ func _physics_process(delta: float) -> void:
 				lock_time = 1.0
 				anim_name = "side_%d" % player.character_id
 				orientation = -1
+			"Fridge":
+				lock_time = 1.5
+				anim_name = "up_%d" % player.character_id
+		if (player.inventory.size()==1 and player.inventory[0] == item_to_be_given): #if i have strawberry and click on strawberry
+			player.give_item("clear", lock_time, anim_name, orientation, true) #its not working very properly.. to do. i have to play the sims 2 now
+			continue
+		if (player.inventory.has(item_to_be_given)):
+			continue
+		
 		player.inventory.append(item_to_be_given)
 		craft_result = _try_craft(player.inventory)
 		if craft_result == "" and !is_raw_item(item_to_be_given):

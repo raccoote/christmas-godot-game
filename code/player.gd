@@ -56,6 +56,7 @@ func give_item(
 
 func _update_depth() -> void:
 	z_index = int(position.y)
+	item.z_index = int(position.y) + 600
 	
 func get_player_input() -> Vector2:
 	var prefix := "p" + str(player_index) + "_"
