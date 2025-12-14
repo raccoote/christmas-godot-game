@@ -17,7 +17,7 @@ Play as adorable cat characters, craft unique beverages, and experience a mix of
 
 # Daydreaming Features(cannot implement all probably)
 - starting scene: boss comes very angry and stressed, you just got hired. he gives a mini tutorial on how to make an espresso. i think some tuxedo cat with a suit would be cool. gradually add more cut scenes, recipes, story.
-- calendar, day cycles, vacations(?) and mini games for each day. for example: make cute latte art mini game, supermarket isles get products mini game, count . games will be competitive for users. they dont have to be complicated, take inspiration from super mario party or tamagotchi 
+- calendar, day cycles, vacations(?) and mini games for each day. for example: make cute latte art mini game, supermarket isles get products mini game. games will be competitive for users. they dont have to be complicated, take inspiration from super mario party or tamagotchi 
 - let player customize space add sofas chairs plants decor, similar like animal crossing. also buy different cat shirts or cat accessories..? if they fit in the 16x16 sprite.
 - draw your own tiles/walls. draw your own cat character.
 - add a merch shelf where loyal customers will buy and wear. tshirt, plushies.
@@ -33,7 +33,33 @@ Play as adorable cat characters, craft unique beverages, and experience a mix of
 - coherent storyline->game finish.
 - little jukebox machine where you can change the music or set the volume.
 - upgradable cash mahine, coffee machine. by time needed to use(starting coffee should take 6 seconds at start), by how many players can use it at the same time, and by quality of product. also maybe customizable by color.
--idk if you should be able to talk to customers, and theyd say stuff like mini puns or compliment/blame your coffee skills.
+- idk if you should be able to talk to customers, and theyd say stuff like mini puns or compliment/blame your coffee skills.
+- save system.
+- achievements. i want to have some secret cristmas achievements and cutscenes only avaialbe when people buy christmas stuff and put it in their shop
+- everyday you get a random mini challenge like: get no mad customers, put all sliders in perfect. if completed you get extra coins
+
+# Mini games Ideas (i suppose in start/end of the day, 15-60 seconds) 
+Game should be able to scale from 1-4 people in the same screen and have according UI. if its just one person.. idk maybe play with the boss cat as ai. if the game is too advanced it will be skipped when player alone.
+- make cute latte art
+- supermarket isles get products and throw them in basket. whoever gets the most.
+- different customers come through the door. you have to memorize as much as possible. in the end a question will be asked like : did lewis cat come today? how many wore yellow shirts?
+- little scene you ahve to walk right and left to see it whole, there are lots of tables and customers. you have to guess how many customers are inside, the player who has the closest guess wins.
+- Pour milk/coffee to hit a line without spilling.
+- players sit in a circle and they play the "bomb game"
+- Stir drink: tap repeatedly to mix evenly. whoever taps the most
+- mop floor day: whoever cleans the most messes wins.
+- Spot difference: two similar cafe scenes, find differences. there will be pointer and you click where you think there is a difference. if you guess wrong youre out.
+- Tray balance: watch cups wobble and correct tilts.
+- rich guy comes and throws coins everywhere. coins appear; grab fastest.
+- tap at the right time when clock turns to wake up cat with alarm clock.
+- mini maze to reach at the center / fridge. limited vision.
+- casino reward wheel: pure luck.
+- Move cat to catch falling ice cubes
+- Blend Smoothie: Hold button until perfect blend. it can explode if you risk it too much.
+- Hold slider in target zone for perfect temparture for coffee
+- recycling game for plastic cups , waste, paper
+- Repeat a sequence of orders. for example 5 customers come and then you click the correct sequence: matcha, espresso, milk, strawberry
+- tamagotchi games like brush cat hair, feed cat with time based.
 
 # Notes for me
 
