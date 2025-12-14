@@ -60,6 +60,7 @@ Game should be able to scale from 1-4 people in the same screen and have accordi
 - recycling game for plastic cups , waste, paper
 - Repeat a sequence of orders. for example 5 customers come and then you click the correct sequence: matcha, espresso, milk, strawberry
 - tamagotchi games like brush cat hair, feed cat with time based.
+- edw papas ekei papas pou einai o papas, alla me 3 raw ingredients
 
 # Notes for me
 
