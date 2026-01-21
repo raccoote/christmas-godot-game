@@ -5,9 +5,9 @@ Play as adorable cat characters, craft unique beverages, and experience a mix of
 
 
 # Immediate To-Do
-- crafting drinking system needs some validation, especially when selecting many raw items the inventory gets messy.
+- ~~crafting drinking system needs some validation, especially when selecting many raw items the inventory gets messy.~~
 - finish all recipes and add some cookbook with all of them so user can remember.
-- when i select strawberry and then strawberry again, i need to remove strawberry from player. or milk + milk. or any raw item + raw item
+- ~~when i select strawberry and then strawberry again, i need to remove strawberry from player. or milk + milk. or any raw item + raw item~~
 - we need more raw items like whiskey, cocoa powder, ice, etc. where will we fit them? maybe put some stuff in fridge, and user can select from there with a mini ui.
 - place stuff on counters. give items to teammates. give items to customers.
 - customers get mad if they dont receive order quickly.(normal, bored, mad) need to do 2 more sprites for each cat.
