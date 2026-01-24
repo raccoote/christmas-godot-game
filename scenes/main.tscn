@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b6ci61rjk4tyh" path="res://scenes/player.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://cefknccyv615r" path="res://scenes/area_item.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cqsvkid342nqt" path="res://scenes/fridge_ui.tscn" id="4_tbgi4"]
-[ext_resource type="Script" uid="uid://br2sccggilyao" path="res://scenes/fridge.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://br2sccggilyao" path="res://code/fridge.gd" id="5_tbgi4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("1_o5qli")
