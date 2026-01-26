@@ -330,5 +330,6 @@ animations = [{
 }]
 
 [node name="Item" type="AnimatedSprite2D"]
+scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_vljjh")
-animation = &"whiskey"
+animation = &"clear"

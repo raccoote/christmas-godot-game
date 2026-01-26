@@ -2,8 +2,9 @@ extends Area2D
 
 @export var item_to_be_given := ""
 @export var cooldown_time := 0.3
+@onready var fridge_ui: AnimatedSprite2D = $"../../FridgeUi"
 
-@onready var fridge_ui: AnimatedSprite2D = $"../Fridge/FridgeUi"
+@onready var item_bot_right: AnimatedSprite2D = $"../../TableTops/ItemBotRight"
 
 var players_inside: Array[CharacterBody2D] = []
 var cooldowns := {} # player -> time left
@@ -57,7 +58,7 @@ func _physics_process(delta: float) -> void:
 		var change_item_immediately := false
 		match name:
 			"CoffeeMachine":
-				lock_time = 3.0
+				lock_time = 4.0
 				anim_name = "side_%d" % player.character_id
 				orientation = 1
 			"Sink":
@@ -65,7 +66,7 @@ func _physics_process(delta: float) -> void:
 				anim_name = "side_%d" % player.character_id
 				orientation = 1
 			"Oven":
-				lock_time = 2.0
+				lock_time = 4.0
 				anim_name = "side_%d" % player.character_id
 				orientation = 1
 			"CashRegister":
@@ -75,13 +76,58 @@ func _physics_process(delta: float) -> void:
 			"Fridge":
 				lock_time = 0.01
 				anim_name = "up_%d" % player.character_id
-		print("start")
-		print(player.inventory)
+			"TableBotRight2":
+				lock_time = 0.3
+				anim_name = "side_%d" % player.character_id
+				orientation = 1
+			"TableTopRight2":
+				lock_time = 0.3
+				anim_name = "side_%d" % player.character_id
+				orientation = 1
+			"TableBotLeft2":
+				lock_time = 0.3
+				anim_name = "side_%d" % player.character_id
+				orientation = -1
+			"TableTopLeft2":
+				lock_time = 0.3
+				anim_name = "side_%d" % player.character_id
+				orientation = -1
+			"TableBotRight1":
+				lock_time = 0.3
+				anim_name = "up_%d" % player.character_id
+			"TableTopRight1":
+				lock_time = 0.3
+				anim_name = "down_%d" % player.character_id
+			"TableBotLeft1":
+				lock_time = 0.3
+				anim_name = "up_%d" % player.character_id
+			"TableTopLeft1":
+				lock_time = 0.3
+				anim_name = "down_%d" % player.character_id
+		if name.begins_with("Table"):
+			var table_item: AnimatedSprite2D = null
+
+			if name.contains("BotRight"):
+				table_item = $"../../TableTops/ItemBotRight"
+			elif name.contains("BotLeft"):
+				table_item = $"../../TableTops/ItemBotLeft"
+			elif name.contains("TopRight"):
+				table_item = $"../../TableTops/ItemTopRight"
+			elif name.contains("TopLeft"):
+				table_item = $"../../TableTops/ItemTopLeft"
+
+			if table_item:
+				item_to_be_given = table_item.animation
+
+				if player.inventory.size() != 0:
+					table_item.animation = player.inventory[-1]
+				else:
+					table_item.animation = "clear"
 		if (player.inventory.size()==1 and player.inventory[-1] == item_to_be_given):
 			player.give_item("clear", lock_time, anim_name, orientation, true) 
 			continue
-		if (player.inventory.has(item_to_be_given) or player.inventory.size()>4 and item_to_be_given != "clear"):
-			continue
+		#if (player.inventory.has(item_to_be_given) or player.inventory.size()>4 and item_to_be_given != "clear"):
+		#	continue
 		if (item_to_be_given == "fridge"):
 			fridge_ui.open_fridge(player.player_index)
 			player.give_item("", 10000, anim_name)
@@ -99,8 +145,6 @@ func _physics_process(delta: float) -> void:
 		if (item_to_be_given in FRIDGE_INGREDIENTS):
 			fridge_ui.close_fridge()
 		cooldowns[player] = cooldown_time
-		print("end")
-		print(player.inventory)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and body not in players_inside:

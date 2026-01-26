@@ -5,7 +5,7 @@ var who_opened = -1
 var frame_to_item = {0 : "milk", 1: "ice", 2: "boba"}
 var current_frame = 0
 
-@onready var fridge: Area2D = $".."
+@onready var fridge: Area2D = $"../Items/Fridge"
 
 
 func _process(delta: float) -> void:
@@ -23,6 +23,7 @@ func _process(delta: float) -> void:
 		fridge.item_to_be_given = frame_to_item[frame]
 
 func open_fridge(who_opened_fridge):
+	current_frame = 0
 	accessible = true
 	visible = true
 	who_opened = who_opened_fridge
