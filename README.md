@@ -1,6 +1,9 @@
 # Bad Santa
 When Santa Claus is feeling rebelious this year, its time for you and your buddy to take over the christmas delivery service. Cozy couch co-op game!!
 
+<img width="1102" height="608" alt="image" src="https://github.com/user-attachments/assets/35fc2654-2427-4852-a351-80d3046d1d87" />
+
+
 Day 1   <---
 - Set up player class with proper animation and 8 directions input. Add playerID(1, 2, 3, 4), character ID(determines the player skin) and walking speed as parameters.
 - Set up two tile maps, one for the floor and one for furniture. Add collisions.
