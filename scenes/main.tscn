@@ -2,9 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://bcucmkyprq5tf" path="res://art/spritesheet.png" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://b6ci61rjk4tyh" path="res://scenes/player.tscn" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://xioq34eodhoq" path="res://code/shared_camera.gd" id="3_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cefknccyv615r" path="res://scenes/area_item.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://fj2k2nmgnxiu" path="res://scenes/item.tscn" id="6_tefeu"]
-[ext_resource type="Script" uid="uid://8rpmkuxsmvar" path="res://scenes/table_top.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://8rpmkuxsmvar" path="res://code/table_top.gd" id="7_o6xl0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("1_o5qli")
@@ -1041,6 +1042,11 @@ scale = Vector2(1, 1)
 character_id = 5
 player_index = 2
 
+[node name="SharedCamera" type="Camera2D" parent="." unique_id=1174271502]
+script = ExtResource("3_tefeu")
+first_player_path = NodePath("../Players/player1")
+second_player_path = NodePath("../Players/player2")
+
 [node name="Items" type="Node2D" parent="." unique_id=949846781]
 
 [node name="Table1" parent="Items" unique_id=811346759 instance=ExtResource("4_jyhfs")]
@@ -1049,17 +1055,18 @@ item_to_be_given = "clear"
 
 [node name="Item2" parent="Items" unique_id=447899407 instance=ExtResource("6_tefeu")]
 position = Vector2(1585.0001, 84.00001)
+animation = &"cookie"
 script = ExtResource("7_o6xl0")
 
 [node name="Table2" parent="Items" unique_id=1579511443 instance=ExtResource("4_jyhfs")]
-position = Vector2(1586, 177)
-item_to_be_given = "clear"
+position = Vector2(1583, 176)
+item_to_be_given = "cookie"
 
 [node name="Item1" parent="Items" unique_id=1123117136 instance=ExtResource("6_tefeu")]
 position = Vector2(1395, 83)
 
 [node name="Table3" parent="Items" unique_id=1263291940 instance=ExtResource("4_jyhfs")]
-position = Vector2(1681, 176)
+position = Vector2(1682, 176)
 item_to_be_given = "gift5"
 
 [node name="Item3" parent="Items" unique_id=571927662 instance=ExtResource("6_tefeu")]

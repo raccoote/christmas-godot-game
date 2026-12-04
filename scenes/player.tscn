@@ -2225,4 +2225,4 @@ position = Vector2(-3.0000014, 29.916668)
 shape = SubResource("RectangleShape2D_3vyb7")
 
 [node name="Item" parent="." unique_id=1264058379 instance=ExtResource("3_qhqgy")]
-position = Vector2(0, -84)
+position = Vector2(-0.16666664, -59.999996)

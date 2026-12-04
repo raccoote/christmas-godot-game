@@ -1,15 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://cefknccyv615r"]
+[gd_scene format=3 uid="uid://cefknccyv615r"]
 
 [ext_resource type="Script" uid="uid://daun3mfhy8sud" path="res://code/area_item.gd" id="1_vp04m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x2sj0"]
-size = Vector2(66, 24)
+size = Vector2(66, 70)
 
-[node name="Area2d" type="Area2D"]
+[node name="Area2d" type="Area2D" unique_id=1452639478]
 script = ExtResource("1_vp04m")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 28)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1672424129]
+position = Vector2(0, 51)
 shape = SubResource("RectangleShape2D_x2sj0")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
