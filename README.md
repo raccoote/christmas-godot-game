@@ -18,7 +18,7 @@ Day 2
 Day 3
 - each sleeper has a noise meter that rises with nearby sprinting and thrown or dropped items, and decays over time. At full, they wake up and search for you
 - dog patrols between waypoints with a simple vision cone (Area2D plus a raycast). If it sees you, you fail, or you're sent back to the start.
-- HideSpot nodes (furniture, fridge) that hold one player. A hidden player is invisible
+- HideSpot nodes (furniture, fridge) that hold one player. A hidden player is invisible when dog or child comes to search.
 - toss a small item to make noise elsewhere as a distraction??
 
 Day 4
@@ -35,3 +35,18 @@ Day 6
 
 Day 7 
 - Wrap up!
+
+
+Shoot for moon:
+- if two players sprint, they can bump into each other, creating noice, dizzy animation and their objects will fall down.
+- light shaders
+- isntead of level choosing, its a little map you can navigate each house and maybe talk to npcs. adds more story too
+- two-handed presents
+- Creaky floorboards (S): marked tiles that spike noise. Easy to build and adds route-planning.
+- Squeaky toys and LEGO bricks (S): step on one and you make noise, which makes dropping or throwing items matter more.
+- Light switches (M): turn off a nightlight to make a safe zone, or turn on a TV to lure a child into the room.
+- Roomba (M): a second patrol enemy with a fixed, predictable path. It's also rideable as a gag.
+- Sleeper types (M): a heavy sleeper (hard to wake), a light sleeper, and an insomniac who's randomly awake.
+- give cookies and milk to santa. if you dont give for a long time, he start honking his motorcycle and wakes everyone
+- Santa shows up at the last house and actually helps (or makes everything worse)
+- random devices making noice: tv, washing machine. players can switch off to let them sleep, or switch on to distract sleepers and e.g. go into their bedroom!
