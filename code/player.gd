@@ -184,7 +184,6 @@ func _clamp_to_camera_view() -> void:
 	var screen_center := camera.get_screen_center_position()
 	var view_rect := Rect2(screen_center - half_view, half_view * 2.0)
 	var visual_bounds := _get_visual_bounds(anim)
-	visual_bounds = visual_bounds.merge(_get_visual_bounds(item))
 	var correction := Vector2.ZERO
 	if visual_bounds.position.x < view_rect.position.x:
 		correction.x = view_rect.position.x - visual_bounds.position.x
