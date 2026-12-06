@@ -8,7 +8,6 @@ var speed: float = 300.0
 @export var character_id: int = 1  # choose sprite set 1–27
 @export var player_index: int = 1  # 1,2,3,4 players
 @export_range(0.0, 1000.0, 1.0) var interaction_range: float = 170.0
-@export_range(0, 5, 1) var floor_drop_search_radius: int = 2
 @onready var item: AnimatedSprite2D = $Item
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
@@ -120,38 +119,11 @@ func _drop_item_on_floor() -> void:
 	var floor_map := _get_floor_map()
 	if floor_map == null:
 		return
-	var origin_cell := _get_floor_cell()
-	var nearest_cell := origin_cell
-	var nearest_forward_cell := origin_cell
-	var found_cell := false
-	var found_forward_cell := false
-	var nearest_distance_squared := INF
-	var nearest_forward_distance_squared := INF
-	var facing_cell_direction := Vector2i(
-		int(sign(last_facing_direction.x)),
-		int(sign(last_facing_direction.y))
-	)
-	for x in range(-floor_drop_search_radius, floor_drop_search_radius + 1):
-		for y in range(-floor_drop_search_radius, floor_drop_search_radius + 1):
-			var candidate_cell := origin_cell + Vector2i(x, y)
-			if _floor_item_at_cell(candidate_cell) != null:
-				continue
-			if _cell_has_blocking_collider(floor_map, candidate_cell):
-				continue
-			var candidate_position := floor_map.to_global(floor_map.map_to_local(candidate_cell))
-			var distance_squared := global_position.distance_squared_to(candidate_position)
-			var facing_alignment := x * facing_cell_direction.x + y * facing_cell_direction.y
-			if facing_alignment > 0 and distance_squared < nearest_forward_distance_squared:
-				nearest_forward_distance_squared = distance_squared
-				nearest_forward_cell = candidate_cell
-				found_forward_cell = true
-			if distance_squared < nearest_distance_squared:
-				nearest_distance_squared = distance_squared
-				nearest_cell = candidate_cell
-				found_cell = true
-	if not found_cell:
+	var drop_cell := _get_floor_cell()
+	if _floor_item_at_cell(drop_cell) != null:
 		return
-	var drop_cell := nearest_forward_cell if found_forward_cell else nearest_cell
+	if _drop_cell_has_physics(drop_cell):
+		return
 
 	var dropped_item := FLOOR_ITEM_SCENE.instantiate() as AnimatedSprite2D
 	dropped_item.animation = held_item if dropped_item.sprite_frames.has_animation(held_item) else "clear"
@@ -178,26 +150,6 @@ func _floor_item_at_cell(cell: Vector2i) -> AnimatedSprite2D:
 		if dropped_item is AnimatedSprite2D and dropped_item.get_meta("floor_cell", Vector2i.ZERO) == cell:
 			return dropped_item
 	return null
-
-func _cell_has_blocking_collider(floor_map: TileMapLayer, cell: Vector2i) -> bool:
-	var tile_size := Vector2(floor_map.tile_set.tile_size)
-	var map_transform := floor_map.global_transform
-	var cell_size := Vector2(
-		tile_size.x * map_transform.x.length(),
-		tile_size.y * map_transform.y.length()
-	)
-	var cell_center := floor_map.to_global(floor_map.map_to_local(cell))
-	var cell_shape := RectangleShape2D.new()
-	cell_shape.size = cell_size
-
-	var query := PhysicsShapeQueryParameters2D.new()
-	query.shape = cell_shape
-	query.transform = Transform2D(0.0, cell_center)
-	query.collision_mask = 0xFFFFFFFF
-	for player in get_tree().get_nodes_in_group("players"):
-		if player is CollisionObject2D:
-			query.exclude.append(player.get_rid())
-	return not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 func _update_depth() -> void:
 	z_index = int(position.y)
@@ -229,3 +181,23 @@ func _update_animation(dir: Vector2) -> void:
 	else:
 		anim.play("right_" + base)
 		anim.flip_h = dir.x < 0
+
+func _drop_cell_has_physics(drop_cell: Vector2i) -> bool:
+	var floor_map := _get_floor_map()
+	if floor_map == null:
+		return false
+
+	for node in get_tree().current_scene.find_children("*", "TileMapLayer", true, false):
+		var tile_map := node as TileMapLayer
+		if tile_map == null:
+			continue
+		var local_position := tile_map.to_local(global_position)
+		var tile_cell := tile_map.local_to_map(local_position)
+		var tile_data := tile_map.get_cell_tile_data(tile_cell)
+		if tile_data == null:
+			continue
+
+		for physics_layer in tile_map.tile_set.get_physics_layers_count():
+			if tile_data.get_collision_polygons_count(physics_layer) > 0:
+				return true
+	return false
