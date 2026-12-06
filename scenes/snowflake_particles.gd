@@ -12,8 +12,8 @@ const SNOW_ATLAS_COORDS := [
 	Vector2i(26, 6),
 	Vector2i(26, 7),
 ]
-const FAR_FLAKE_COUNT := 90
-const NEAR_FLAKE_COUNT := 25
+const FAR_FLAKE_COUNT := 180
+const NEAR_FLAKE_COUNT := 50
 const FLAKE_FRAME_SIZE := Vector2(16.0, 16.0)
 
 var snow_tile_rects: Array[Rect2] = []

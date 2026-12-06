@@ -17,6 +17,7 @@ const SNOW_ATLAS_COORDS := [
 	Vector2i(26, 6),
 	Vector2i(26, 7),
 ]
+const TRAIL_LAYER_Z_INDEXES := [-997, -996, -995]
 
 var floor_map: TileMapLayer
 var layer_nodes: Array[Node2D] = []
@@ -42,9 +43,10 @@ func _process(_delta: float) -> void:
 
 func _ready() -> void:
 	floor_map = get_parent().get_node_or_null("FloorTilemap") as TileMapLayer
-	for layer_name in ["WhiteLayer", "DarkBlueLayer", "LightBlueLayer"]:
+	for layer_index in range(3):
 		var layer := Node2D.new()
-		layer.name = layer_name
+		layer.name = ["WhiteLayer", "DarkBlueLayer", "LightBlueLayer"][layer_index]
+		layer.z_index = TRAIL_LAYER_Z_INDEXES[layer_index]
 		add_child(layer)
 		layer_nodes.append(layer)
 
