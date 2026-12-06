@@ -49,6 +49,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_snap_to_pixel_grid()
 	_clamp_to_camera_view()
+	_update_trail(dir)
 	_update_depth()
 	if Input.is_action_just_pressed("p%d_action" % player_index):
 		_handle_interaction()
@@ -175,6 +176,11 @@ func _update_depth() -> void:
 
 func _snap_to_pixel_grid() -> void:
 	global_position = global_position.round()
+
+func _update_trail(direction: Vector2) -> void:
+	var trail_manager := get_tree().current_scene.get_node_or_null("TrailManager")
+	if trail_manager != null:
+		trail_manager.update_player_trail(self, global_position, direction != Vector2.ZERO, direction)
 
 func _clamp_to_camera_view() -> void:
 	var camera := get_viewport().get_camera_2d()
