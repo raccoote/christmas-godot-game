@@ -1,33 +1,27 @@
+## Follows the middle of all players.
+class_name SharedCamera
 extends Camera2D
 
-@export var first_player_path: NodePath
-@export var second_player_path: NodePath
-@export_range(0.0, 512.0, 1.0) var viewport_margin := 96.0
-@export_range(0.1, 1.0, 0.05) var minimum_zoom := 0.35
-@export_range(0.1, 20.0, 0.1) var zoom_smoothing := 5.0
-
-var first_player: Node2D
-var second_player: Node2D
+# Player positions are at the feet; aim at the middle of the sprite so the view is even above and below.
+const SPRITE_CENTER_OFFSET := Vector2(0.0, -30.0)
 
 func _ready() -> void:
-	first_player = get_node_or_null(first_player_path) as Node2D
-	second_player = get_node_or_null(second_player_path) as Node2D
 	process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	make_current()
-	_update_camera(1.0)
+	_follow_players()
 
-func _physics_process(delta: float) -> void:
-	_update_camera(delta)
+func _physics_process(_delta: float) -> void:
+	_follow_players()
 
-func _update_camera(delta: float) -> void:
-	if not is_instance_valid(first_player) and not is_instance_valid(second_player):
+func get_view_rect() -> Rect2:
+	var size := get_viewport_rect().size / zoom
+	return Rect2(get_screen_center_position() - size * 0.5, size)
+
+func _follow_players() -> void:
+	var players := get_tree().get_nodes_in_group("players")
+	if players.is_empty():
 		return
-
-	var first_position := first_player.global_position if is_instance_valid(first_player) else second_player.global_position
-	var second_position := second_player.global_position if is_instance_valid(second_player) else first_position
-	var midpoint := (first_position + second_position) * 0.5
-	global_position = midpoint.round()
-
-	var visible_size := get_viewport_rect().size - Vector2.ONE * viewport_margin * 2.0
-	visible_size = visible_size.max(Vector2.ONE)
-	var player_span := (first_position - second_position).abs() + Vector2.ONE * 128.0
+	var area := Rect2(players[0].global_position, Vector2.ZERO)
+	for player: Player in players:
+		area = area.expand(player.global_position)
+	global_position = (area.get_center() + SPRITE_CENTER_OFFSET).round()

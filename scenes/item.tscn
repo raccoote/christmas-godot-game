@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://fj2k2nmgnxiu"]
 
 [ext_resource type="Texture2D" uid="uid://bcucmkyprq5tf" path="res://art/spritesheet.png" id="1_4gq7n"]
+[ext_resource type="Script" uid="uid://ddkouecl2587d" path="res://code/item_sprite.gd" id="2_item"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j134a"]
 atlas = ExtResource("1_4gq7n")
@@ -105,3 +106,4 @@ animations = [{
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_vljjh")
 animation = &"clear"
+script = ExtResource("2_item")
