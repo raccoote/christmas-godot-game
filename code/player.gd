@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 const FLOOR_ITEM_SCENE: PackedScene = preload("res://scenes/item.tscn")
 const DROP_SEARCH_RADIUS := 3
+const FLOOR_ITEM_BASE_OFFSET := 30.0
 
 var speed: float = 300.0
 @export var walk_speed: float = 300.0
@@ -50,7 +51,6 @@ func _physics_process(delta: float) -> void:
 	_snap_to_pixel_grid()
 	_clamp_to_camera_view()
 	_update_trail(dir)
-	_update_depth()
 	if Input.is_action_just_pressed("p%d_action" % player_index):
 		_handle_interaction()
 
@@ -152,8 +152,9 @@ func _drop_item_on_floor() -> void:
 	if item_parent == null:
 		item_parent = get_tree().current_scene
 	item_parent.add_child(dropped_item)
-	dropped_item.global_position = floor_map.to_global(floor_map.map_to_local(drop_cell))
-	dropped_item.z_index = int(dropped_item.global_position.y)
+	# Y-sort by the item's base, not its center; the offset keeps it centered on the cell.
+	dropped_item.offset.y = -FLOOR_ITEM_BASE_OFFSET / dropped_item.scale.y
+	dropped_item.global_position = floor_map.to_global(floor_map.map_to_local(drop_cell)) + Vector2(0.0, FLOOR_ITEM_BASE_OFFSET)
 	clear_inventory()
 
 func _pick_up_floor_item() -> void:
@@ -170,17 +171,13 @@ func _floor_item_at_cell(cell: Vector2i) -> AnimatedSprite2D:
 			return dropped_item
 	return null
 
-func _update_depth() -> void:
-	z_index = int(position.y)
-	item.z_index = int(position.y) + 600
-
 func _snap_to_pixel_grid() -> void:
 	global_position = global_position.round()
 
 func _update_trail(direction: Vector2) -> void:
 	var trail_manager := get_tree().current_scene.get_node_or_null("TrailManager")
 	if trail_manager != null:
-		trail_manager.update_player_trail(self, global_position, direction != Vector2.ZERO, direction)
+		trail_manager.update_player_trail(self, anim.global_position, direction != Vector2.ZERO, direction)
 
 func _clamp_to_camera_view() -> void:
 	var camera := get_viewport().get_camera_2d()
@@ -263,6 +260,12 @@ func _drop_cell_has_physics(floor_map: TileMapLayer, drop_cell: Vector2i) -> boo
 		var tile_data := tile_map.get_cell_tile_data(tile_cell)
 		if tile_data == null:
 			continue
+		# Sort point below the tile = upper part of a tall object; an item here would be hidden behind it.
+		if tile_data.y_sort_origin > tile_map.tile_set.tile_size.y / 2.0:
+			return true
+		# Furniture players can get under or inside.
+		if tile_data.get_custom_data("blocks_items"):
+			return true
 
 		for physics_layer in range(tile_map.tile_set.get_physics_layers_count()):
 			if tile_data.get_collision_polygons_count(physics_layer) > 0:
