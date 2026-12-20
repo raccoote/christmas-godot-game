@@ -88,6 +88,12 @@ p1_sprint={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="solid"
+2d_physics/layer_2="walls"
+2d_physics/layer_3="hide spots"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

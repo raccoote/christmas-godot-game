@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ce58itu65dapg" path="res://art/snowflakes.png" id="8_tipki"]
 [ext_resource type="Script" uid="uid://dajuqhpxjh6by" path="res://code/trail_manager.gd" id="9_trail_script"]
 [ext_resource type="Texture2D" uid="uid://bnyp8vkqdf3hr" path="res://art/trail.png" id="10_trail_texture"]
+[ext_resource type="PackedScene" uid="uid://cnpcsleeper01" path="res://scenes/npc.tscn" id="11_npc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("1_o5qli")
@@ -1249,6 +1250,30 @@ custom_data_layer_0/name = "blocks_items"
 custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_0wfyh")
 
+[sub_resource type="RectangleShape2D" id="HideShape_Fridge"]
+size = Vector2(96, 24)
+
+[sub_resource type="RectangleShape2D" id="HideShape_KitchenPlant"]
+size = Vector2(96, 34)
+
+[sub_resource type="RectangleShape2D" id="HideShape_Bathtub"]
+size = Vector2(100, 60)
+
+[sub_resource type="RectangleShape2D" id="HideShape_BehindCouch"]
+size = Vector2(192, 50)
+
+[sub_resource type="RectangleShape2D" id="HideShape_Desk"]
+size = Vector2(168, 42)
+
+[sub_resource type="RectangleShape2D" id="HideShape_DiningTable"]
+size = Vector2(96, 72)
+
+[sub_resource type="RectangleShape2D" id="HideShape_ChristmasTree"]
+size = Vector2(60, 58)
+
+[sub_resource type="RectangleShape2D" id="HideShape_FlowerPot"]
+size = Vector2(55, 18)
+
 [node name="Main" type="Node2D" unique_id=292101350]
 y_sort_enabled = true
 
@@ -1309,6 +1334,83 @@ position = Vector2(1121, 1005)
 scale = Vector2(1, 1)
 character_id = 5
 player_index = 2
+
+[node name="Npc" parent="." instance=ExtResource("11_npc")]
+position = Vector2(1680, -228)
+
+[node name="HideSpots" type="Node2D" parent="."]
+
+[node name="Fridge" type="Area2D" parent="HideSpots"]
+position = Vector2(1200, 162)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/Fridge"]
+shape = SubResource("HideShape_Fridge")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
+
+[node name="KitchenPlant" type="Area2D" parent="HideSpots"]
+position = Vector2(1872, 157)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/KitchenPlant"]
+shape = SubResource("HideShape_KitchenPlant")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
+
+[node name="Bathtub" type="Area2D" parent="HideSpots"]
+position = Vector2(530, 500)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/Bathtub"]
+shape = SubResource("HideShape_Bathtub")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
+
+[node name="BehindCouch" type="Area2D" parent="HideSpots"]
+position = Vector2(576, -85)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/BehindCouch"]
+shape = SubResource("HideShape_BehindCouch")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
+
+[node name="Desk" type="Area2D" parent="HideSpots"]
+position = Vector2(1356, -255)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/Desk"]
+shape = SubResource("HideShape_Desk")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
+
+[node name="DiningTable" type="Area2D" parent="HideSpots"]
+position = Vector2(1872, 446)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/DiningTable"]
+shape = SubResource("HideShape_DiningTable")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
+
+[node name="ChristmasTree" type="Area2D" parent="HideSpots"]
+position = Vector2(336, 89)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/ChristmasTree"]
+shape = SubResource("HideShape_ChristmasTree")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
+
+[node name="FlowerPot" type="Area2D" parent="HideSpots"]
+position = Vector2(1012.5, -267)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/FlowerPot"]
+shape = SubResource("HideShape_FlowerPot")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
 
 [node name="SharedCamera" type="Camera2D" parent="." unique_id=1174271502]
 script = ExtResource("3_tefeu")

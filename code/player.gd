@@ -3,30 +3,40 @@ extends CharacterBody2D
 
 const SOLID_MASK := 1  # everything that blocks movement
 const WALL_MASK := 2   # walls only, no furniture or trees
+const HIDE_MASK := 4   # hide spot areas
+const FOOTSTEP_TIME := 0.3
 
 @export var walk_speed := 300.0
 @export var sprint_speed := 600.0
 @export var character_id := 1  # sprite set, 1-27
 @export var player_index := 1  # picks the input actions: p1_up, p2_up, ...
 @export_range(0.0, 1000.0, 1.0) var interaction_range := 170.0
+@export var sprint_noise := 900.0  # how far away it can be heard
+@export var put_down_noise := 700.0
 
 var held_item: String:
 	get: return item.item_name
 var facing := Vector2.DOWN
 var subpixel_remainder := Vector2.ZERO
+var time_to_footstep := 0.0
 
-@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var anim: CharacterSprite = $AnimatedSprite2D
 @onready var item: ItemSprite = $Item
 @onready var floor_items: FloorItems = get_tree().get_first_node_in_group("floor_items")
 
-func _physics_process(_delta: float) -> void:
+func _ready() -> void:
+	anim.character_id = character_id
+
+func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector(_action("left"), _action("right"), _action("up"), _action("down"))
 	var sprinting := Input.is_action_pressed(_action("sprint"))
 	if direction != Vector2.ZERO:
 		facing = direction
 	velocity = direction * (sprint_speed if sprinting else walk_speed)
-	_update_animation(direction, sprinting)
+	anim.walk(direction, sprinting)
 	_move()
+	if sprinting:
+		_make_footstep_noise(delta)
 	if Input.is_action_just_pressed(_action("action")):
 		_interact()
 
@@ -52,6 +62,28 @@ func can_reach(target: Vector2, mask: int) -> bool:
 	var query := PhysicsRayQueryParameters2D.create(global_position, target, mask, ignored)
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
+# --- Noise and hiding ---
+
+func _make_noise(loudness: float) -> void:
+	get_tree().call_group("noise_listeners", "hear_noise", global_position, loudness)
+
+func _make_footstep_noise(delta: float) -> void:
+	time_to_footstep -= delta
+	if time_to_footstep <= 0.0 and velocity != Vector2.ZERO:
+		time_to_footstep = FOOTSTEP_TIME
+		_make_noise(sprint_noise)
+
+## True while the player's feet are inside a hide spot.
+func is_hidden() -> bool:
+	return is_hiding_place(get_world_2d().direct_space_state, global_position)
+
+static func is_hiding_place(space: PhysicsDirectSpaceState2D, point: Vector2) -> bool:
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = point
+	query.collision_mask = HIDE_MASK
+	query.collide_with_areas = true
+	return not space.intersect_point(query, 1).is_empty()
+
 # --- Action button: teammate first, then tables and presents, then the floor ---
 
 func _interact() -> void:
@@ -60,6 +92,7 @@ func _interact() -> void:
 	if has_item():
 		if floor_items.drop(held_item, self):
 			clear_item()
+			_make_noise(put_down_noise)
 	else:
 		hold_item(floor_items.take_nearest(self))
 
@@ -80,6 +113,8 @@ func _give_to_teammate() -> bool:
 func _use_item_spot() -> bool:
 	for spot: ItemSpot in _nearest_first("item_spots"):
 		if spot.overlaps_body(self) and spot.interact(self):
+			if not has_item():
+				_make_noise(put_down_noise)
 			return true
 	return false
 
@@ -110,13 +145,3 @@ func _stay_in_view() -> void:
 	var correction := bounds.position.clamp(view.position, view.end - bounds.size) - bounds.position
 	if correction != Vector2.ZERO:
 		move_and_collide(correction)  # Unlike setting the position, this can't push the player through a wall.
-
-func _update_animation(direction: Vector2, sprinting: bool) -> void:
-	var pose := "idle"
-	if absf(direction.x) >= 0.5:
-		pose = "right"
-		anim.flip_h = direction.x < 0.0
-	elif direction != Vector2.ZERO:
-		pose = "up" if direction.y < 0.0 else "down"
-	anim.speed_scale = 1.5 if sprinting and direction != Vector2.ZERO else 1.0
-	anim.play("%s_%d" % [pose, character_id])
