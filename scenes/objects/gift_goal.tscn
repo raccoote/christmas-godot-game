@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/gift_goal.gd" id="s"]
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(260, 220)
+
+[node name="GiftGoal" type="Area2D"]
+collision_layer = 0
+script = ExtResource("s")
+y_sort_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("area")
+

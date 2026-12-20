@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/results.gd" id="s"]
+[ext_resource type="Theme" path="res://art/ui_theme.tres" id="theme"]
+
+[node name="Results" type="CanvasLayer"]
+process_mode = 3
+layer = 25
+script = ExtResource("s")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.11, 0.1, 0.14, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+
+[node name="Box" type="VBoxContainer" parent="Center/Panel"]
+custom_minimum_size = Vector2(560, 0)
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+
+[node name="Stars" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.82, 0.6, 0.2, 1)
+theme_override_font_sizes/font_size = 96
+horizontal_alignment = 1
+
+[node name="Details" type="Label" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+
+[node name="Village" type="Button" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+text = "Back to the village"
+
+[node name="Retry" type="Button" parent="Center/Panel/Box"]
+unique_name_in_owner = true
+text = "Try again"
+

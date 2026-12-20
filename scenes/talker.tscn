@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/talker.gd" id="s"]
+[ext_resource type="SpriteFrames" path="res://art/character_frames.tres" id="f"]
+[ext_resource type="Script" path="res://code/character_sprite.gd" id="a"]
+[ext_resource type="Material" path="res://art/unshaded.tres" id="un"]
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(220, 190)
+
+[sub_resource type="RectangleShape2D" id="solid"]
+size = Vector2(66, 36)
+
+[node name="Talker" type="Area2D"]
+collision_layer = 0
+script = ExtResource("s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("area")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -30)
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("f")
+animation = &"idle_12"
+script = ExtResource("a")
+character_id = 12
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(-3, 0)
+shape = SubResource("solid")
+

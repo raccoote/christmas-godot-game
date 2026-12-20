@@ -1,23 +1,25 @@
-## Walking and idle animations, shared by the players and the NPC.
+## Plays "<pose>_<character_id>", for example "right_4". Shared by players, sleepers, the dog and Santa.
+## Poses without their own animation yet (sleep, dizzy, bark) fall back to "idle".
 class_name CharacterSprite
 extends AnimatedSprite2D
 
-@export var character_id := 1  # sprite set, 1-27
+@export var character_id := 1
 
 func walk(direction: Vector2, fast := false) -> void:
 	speed_scale = 1.5 if fast and direction != Vector2.ZERO else 1.0
-	play(_pose(direction))
+	if absf(direction.x) >= 0.5:
+		flip_h = direction.x < 0.0
+		play_pose("right")
+	elif direction != Vector2.ZERO:
+		play_pose("up" if direction.y < 0.0 else "down")
+	else:
+		play_pose("idle")
 
 ## Stands still while looking in a direction.
 func look(direction: Vector2) -> void:
 	walk(direction)
 	stop()
 
-func _pose(direction: Vector2) -> String:
-	var pose := "idle"
-	if absf(direction.x) >= 0.5:
-		pose = "right"
-		flip_h = direction.x < 0.0
-	elif direction != Vector2.ZERO:
-		pose = "up" if direction.y < 0.0 else "down"
-	return "%s_%d" % [pose, character_id]
+func play_pose(pose: String) -> void:
+	var animation_name := "%s_%d" % [pose, character_id]
+	play(animation_name if sprite_frames.has_animation(animation_name) else "idle_%d" % character_id)

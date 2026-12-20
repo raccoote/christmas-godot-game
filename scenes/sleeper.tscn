@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/sleeper.gd" id="s"]
+[ext_resource type="SpriteFrames" path="res://art/character_frames.tres" id="f"]
+[ext_resource type="Script" path="res://code/character_sprite.gd" id="a"]
+[ext_resource type="Material" path="res://art/unshaded.tres" id="un"]
+[ext_resource type="Script" path="res://code/vision_cone.gd" id="v"]
+[ext_resource type="Theme" path="res://art/ui_theme.tres" id="theme"]
+
+[node name="Sleeper" type="Node2D"]
+script = ExtResource("s")
+
+[node name="VisionCone" type="Polygon2D" parent="."]
+script = ExtResource("v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -30)
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("f")
+animation = &"idle_11"
+script = ExtResource("a")
+character_id = 11
+
+[node name="Thought" type="Label" parent="."]
+material = ExtResource("un")
+z_index = 900
+offset_left = -200.0
+offset_top = -136.0
+offset_right = 200.0
+offset_bottom = -80.0
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 36
+text = "Zzz"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Meter" type="ProgressBar" parent="."]
+material = ExtResource("un")
+z_index = 900
+offset_left = -48.0
+offset_top = -160.0
+offset_right = 48.0
+offset_bottom = -140.0
+theme = ExtResource("theme")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+

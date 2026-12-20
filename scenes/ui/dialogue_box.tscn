@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/dialogue_box.gd" id="s"]
+[ext_resource type="Theme" path="res://art/ui_theme.tres" id="theme"]
+
+[node name="DialogueBox" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("s")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_top = -320.0
+offset_right = -260.0
+offset_bottom = -40.0
+theme = ExtResource("theme")
+
+[node name="Lines" type="VBoxContainer" parent="Panel"]
+
+[node name="Speaker" type="Label" parent="Panel/Lines"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.5647, 0.1373, 0.2549, 1)
+
+[node name="Text" type="Label" parent="Panel/Lines"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Panel/Lines"]
+theme_override_font_sizes/font_size = 24
+text = "Action button to continue"
+horizontal_alignment = 2
+

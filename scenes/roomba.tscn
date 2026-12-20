@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/roomba.gd" id="s"]
+[ext_resource type="Script" path="res://code/ride_area.gd" id="r"]
+[ext_resource type="SpriteFrames" path="res://art/placeholders/object_frames.tres" id="o"]
+[ext_resource type="Material" path="res://art/unshaded.tres" id="un"]
+
+[sub_resource type="RectangleShape2D" id="ride"]
+size = Vector2(150, 130)
+
+[node name="Roomba" type="Node2D"]
+script = ExtResource("s")
+walk_speed = 190.0
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+z_index = -890
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("o")
+animation = &"roomba_clean"
+
+[node name="Thought" type="Label" parent="."]
+material = ExtResource("un")
+z_index = 900
+offset_left = -200.0
+offset_top = -80.0
+offset_right = 200.0
+offset_bottom = -24.0
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 36
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="RideArea" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RideArea"]
+shape = SubResource("ride")
+

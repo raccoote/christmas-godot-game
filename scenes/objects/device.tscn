@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/device.gd" id="s"]
+[ext_resource type="Texture2D" path="res://art/placeholders/light.tres" id="l"]
+[ext_resource type="SpriteFrames" path="res://art/placeholders/object_frames.tres" id="o"]
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(200, 190)
+
+[sub_resource type="RectangleShape2D" id="solid"]
+size = Vector2(84, 50)
+
+[node name="Device" type="Area2D"]
+collision_layer = 0
+script = ExtResource("s")
+radius = 170.0
+color = Color(0.6, 0.8, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("area")
+
+[node name="Light" type="PointLight2D" parent="."]
+texture = ExtResource("l")
+energy = 0.6
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -24)
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("o")
+animation = &"tv_off"
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, 0)
+shape = SubResource("solid")
+

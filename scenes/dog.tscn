@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/dog.gd" id="s"]
+[ext_resource type="SpriteFrames" path="res://art/character_frames.tres" id="f"]
+[ext_resource type="Script" path="res://code/character_sprite.gd" id="a"]
+[ext_resource type="Material" path="res://art/unshaded.tres" id="un"]
+[ext_resource type="Script" path="res://code/vision_cone.gd" id="v"]
+
+[node name="Dog" type="Node2D"]
+script = ExtResource("s")
+walk_speed = 150.0
+
+[node name="VisionCone" type="Polygon2D" parent="."]
+script = ExtResource("v")
+sight_range = 380.0
+angle = 70.0
+feel_range = 70.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -30)
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("f")
+animation = &"idle_27"
+script = ExtResource("a")
+character_id = 27
+
+[node name="Thought" type="Label" parent="."]
+material = ExtResource("un")
+z_index = 900
+offset_left = -200.0
+offset_top = -136.0
+offset_right = 200.0
+offset_bottom = -80.0
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 36
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 2
+

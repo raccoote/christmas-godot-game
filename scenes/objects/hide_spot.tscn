@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/hide_spot.gd" id="s"]
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(96, 60)
+
+[node name="HideSpot" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("area")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
+

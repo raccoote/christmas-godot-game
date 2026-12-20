@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://bloa0so5qt4qd" path="res://code/player.gd" id="1_g2els"]
 [ext_resource type="PackedScene" uid="uid://fj2k2nmgnxiu" path="res://scenes/item.tscn" id="3_qhqgy"]
 
+[ext_resource type="Material" path="res://art/unshaded.tres" id="5_un"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
 size = Vector2(66, 35.833336)
 
@@ -26,3 +28,17 @@ shape = SubResource("RectangleShape2D_3vyb7")
 
 [node name="Item" parent="." unique_id=1264058379 instance=ExtResource("3_qhqgy")]
 position = Vector2(0, -90)
+
+[node name="Prompt" type="Label" parent="."]
+material = ExtResource("5_un")
+z_index = 901
+offset_left = -200.0
+offset_top = -190.0
+offset_right = 200.0
+offset_bottom = -145.0
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 2

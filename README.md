@@ -8,7 +8,7 @@ Day 1
 - Set up two tile maps, one for the floor and one for furniture. Add collisions.
 - Art: Create animations and sprites in aseprite
 
-Day 2   <---
+Day 2
 - Scale pixel art (640x360 base resolution) with nearest neighbour algorithm based on display size (1080p, 1440p)
 - Add a way to grab items, put them on the floor or on certain tabletops, furniture, or to give to your teammate.
 - Add sprinting and walking.
@@ -33,8 +33,35 @@ Day 6
 - Add story and polish
 - Add dialogue
 
-Day 7 
+Day 7   <---
 - Wrap up!
+
+What is left
+- Real music and sounds: [audio/README.md](audio/README.md) lists every name.
+- Real art for the placeholders: [art/placeholders/README.md](art/placeholders/README.md).
+- Playtest with two people and tune the numbers.
+
+## Controls
+
+| | Player 1 | Player 2 |
+|---|---|---|
+| Move | Arrows | W A S D |
+| Sprint | , | Shift |
+| Action | . | T |
+| Throw | / | R |
+
+Esc pauses.
+
+## Making a new house
+
+1. Duplicate `scenes/levels/house_2.tscn`, for example as `house_5.tscn`.
+2. Change `level_id`, `title`, `presents_needed`, `time_limit` and the dialogue on the root node.
+3. Draw the rooms in the two tile maps and move the furniture, sleepers and traps around. Presents are `item.tscn`
+   scenes under `Items`, with the animation set to a gift.
+4. Add the id to `LEVELS` in `code/game.gd`, and put a `village_house.tscn` with that `level_id` in the village.
+
+Walking routes are worked out from the collisions when the level starts, so there is nothing to bake.
+Where to tune things: noise in `code/player.gd`, sleepers in `code/sleeper.gd`.
 
 
 Shoot for moon:

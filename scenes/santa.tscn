@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/santa.gd" id="s"]
+[ext_resource type="SpriteFrames" path="res://art/character_frames.tres" id="f"]
+[ext_resource type="Script" path="res://code/character_sprite.gd" id="a"]
+[ext_resource type="Material" path="res://art/unshaded.tres" id="un"]
+[ext_resource type="SpriteFrames" path="res://art/placeholders/object_frames.tres" id="o"]
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(460, 300)
+
+[sub_resource type="RectangleShape2D" id="solid"]
+size = Vector2(250, 50)
+
+[node name="Santa" type="Area2D"]
+collision_layer = 0
+script = ExtResource("s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("area")
+
+[node name="Motorcycle" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -30)
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("o")
+animation = &"motorcycle_idle"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-20, -70)
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("f")
+animation = &"idle_6"
+script = ExtResource("a")
+character_id = 6
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, 0)
+shape = SubResource("solid")
+
+[node name="Thought" type="Label" parent="."]
+material = ExtResource("un")
+z_index = 900
+offset_left = -200.0
+offset_top = -190.0
+offset_right = 200.0
+offset_bottom = -134.0
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 36
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 2
+

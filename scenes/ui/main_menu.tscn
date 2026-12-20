@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/main_menu.gd" id="s"]
+[ext_resource type="Script" path="res://code/volume_slider.gd" id="vol"]
+[ext_resource type="Theme" path="res://art/ui_theme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_backdrop.tscn" id="b"]
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("s")
+
+[node name="Backdrop" parent="." instance=ExtResource("b")]
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(620, 0)
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Center/Box"]
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_constants/outline_size = 28
+theme_override_font_sizes/font_size = 150
+text = "BAD SANTA"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Box"]
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_constants/outline_size = 12
+text = "He quit. You deliver."
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="Center/Box"]
+unique_name_in_owner = true
+text = "Continue"
+
+[node name="NewGame" type="Button" parent="Center/Box"]
+unique_name_in_owner = true
+text = "New game"
+
+[node name="Quit" type="Button" parent="Center/Box"]
+unique_name_in_owner = true
+text = "Quit"
+
+[node name="Panel" type="PanelContainer" parent="Center/Box"]
+
+[node name="Rows" type="VBoxContainer" parent="Center/Box/Panel"]
+theme_override_constants/separation = 16
+
+[node name="Volumes" type="GridContainer" parent="Center/Box/Panel/Rows"]
+columns = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 10
+
+[node name="MusicLabel" type="Label" parent="Center/Box/Panel/Rows/Volumes"]
+text = "Music"
+
+[node name="Music" type="HSlider" parent="Center/Box/Panel/Rows/Volumes"]
+custom_minimum_size = Vector2(260, 0)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+script = ExtResource("vol")
+
+[node name="SfxLabel" type="Label" parent="Center/Box/Panel/Rows/Volumes"]
+text = "Sounds"
+
+[node name="Sfx" type="HSlider" parent="Center/Box/Panel/Rows/Volumes"]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+script = ExtResource("vol")
+bus = "Sfx"
+
+[node name="Controls" type="GridContainer" parent="Center/Box/Panel/Rows"]
+columns = 3
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 2
+
+[node name="Cell00" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = ""
+
+[node name="Cell01" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "Player 1"
+
+[node name="Cell02" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "Player 2"
+
+[node name="Cell10" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "Move"
+
+[node name="Cell11" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "Arrows"
+
+[node name="Cell12" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "W A S D"
+
+[node name="Cell20" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "Sprint"
+
+[node name="Cell21" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = ","
+
+[node name="Cell22" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "Shift"
+
+[node name="Cell30" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "Action"
+
+[node name="Cell31" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "."
+
+[node name="Cell32" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "T"
+
+[node name="Cell40" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "Throw"
+
+[node name="Cell41" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "/"
+
+[node name="Cell42" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+theme_override_font_sizes/font_size = 28
+text = "R"
+

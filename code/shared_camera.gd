@@ -8,16 +8,17 @@ const SPRITE_CENTER_OFFSET := Vector2(0.0, -30.0)
 func _ready() -> void:
 	process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	make_current()
-	_follow_players()
+	follow_players()
 
 func _physics_process(_delta: float) -> void:
-	_follow_players()
+	follow_players()
 
 func get_view_rect() -> Rect2:
 	var size := get_viewport_rect().size / zoom
 	return Rect2(get_screen_center_position() - size * 0.5, size)
 
-func _follow_players() -> void:
+## Call this after moving players far away, or they are kept inside the old view.
+func follow_players() -> void:
 	var players := get_tree().get_nodes_in_group("players")
 	if players.is_empty():
 		return
@@ -25,3 +26,4 @@ func _follow_players() -> void:
 	for player: Player in players:
 		area = area.expand(player.global_position)
 	global_position = (area.get_center() + SPRITE_CENTER_OFFSET).round()
+	force_update_scroll()

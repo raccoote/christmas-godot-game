@@ -1,0 +1,79 @@
+## A level with a job: put every present under the tree and get back to the sleigh before time runs out.
+class_name House
+extends Level
+
+signal changed  # presents, catches or patience: the HUD redraws
+
+const HUD := "res://scenes/ui/hud.tscn"
+const RESULTS := "res://scenes/ui/results.tscn"
+
+@export var level_id := ""
+@export var presents_needed := 4
+@export var time_limit := 240.0
+## Finish with at least this many seconds left for the time star.
+@export var star_time_left := 90.0
+@export_multiline var outro: PackedStringArray
+
+var time_left := 0.0
+var presents_delivered := 0
+var times_caught := 0
+var running := false
+var start_positions: Dictionary[Player, Vector2] = {}
+
+func _ready() -> void:
+	time_left = time_limit
+	_add_ui(HUD)
+	super()
+	for player in get_players():
+		start_positions[player] = player.global_position
+
+func _begin() -> void:
+	running = true
+
+func _physics_process(delta: float) -> void:
+	if not running:
+		return
+	time_left = maxf(time_left - delta, 0.0)
+	if time_left == 0.0:
+		_finish(false)
+
+func is_everything_delivered() -> bool:
+	return presents_delivered >= presents_needed
+
+func deliver_present() -> void:
+	presents_delivered += 1
+	Sound.play("deliver")
+	if is_everything_delivered():
+		Sound.play("all_delivered")
+	changed.emit()
+
+## Called by the sleigh once everyone is on board.
+func leave() -> void:
+	if running and is_everything_delivered():
+		_finish(true)
+
+## Getting caught puts both players back at the sleigh, so the shared camera never has to split.
+func catch_player(player: Player) -> void:
+	if not running:
+		return
+	times_caught += 1
+	Sound.play("caught")
+	player.drop_everything()
+	for each in get_players():
+		each.send_to(start_positions[each])
+		each.safe_left = Player.SAFE_TIME
+	get_tree().call_group("sleepers", "go_back_to_bed")
+	changed.emit()
+
+func count_stars() -> int:
+	return 1 + int(times_caught == 0) + int(time_left >= star_time_left)
+
+func _finish(won: bool) -> void:
+	running = false
+	if won:
+		if not outro.is_empty():
+			await dialogue.say(outro)
+		Game.complete_level(level_id, count_stars())
+	Sound.play("level_won" if won else "level_lost")
+	var results: Results = _add_ui(RESULTS)
+	results.show_result(self, won)
