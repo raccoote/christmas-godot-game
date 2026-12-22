@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://bcucmkyprq5tf" path="res://art/spritesheet.png" id="1_4gq7n"]
 [ext_resource type="Script" uid="uid://ddkouecl2587d" path="res://code/item_sprite.gd" id="2_item"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6muww"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(160, 32, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_j134a"]
 atlas = ExtResource("1_4gq7n")
 region = Rect2(240, 352, 16, 16)
@@ -31,26 +35,24 @@ region = Rect2(176, 16, 16, 16)
 atlas = ExtResource("1_4gq7n")
 region = Rect2(192, 16, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s8enn"]
-atlas = ExtResource("1_4gq7n")
-region = Rect2(160, 0, 16, 16)
-
-[sub_resource type="Gradient" id="big_gift_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.4, 0.6)
-colors = PackedColorArray(0.565, 0.137, 0.255, 1, 0.882, 0.792, 0.49, 1, 0.565, 0.137, 0.255, 1)
-
-[sub_resource type="GradientTexture2D" id="big_gift"]
-gradient = SubResource("big_gift_g")
-width = 22
-height = 18
-
 [sub_resource type="AtlasTexture" id="hot_chocolate"]
 atlas = ExtResource("1_4gq7n")
 region = Rect2(176, 384, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8enn"]
+atlas = ExtResource("1_4gq7n")
+region = Rect2(160, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_vljjh"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6muww")
+}],
+"loop": 1,
+"name": &"big_gift",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j134a")
@@ -109,26 +111,18 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("hot_chocolate")
+}],
+"loop": 1,
+"name": &"hot_chocolate",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_s8enn")
 }],
 "loop": 1,
 "name": &"milk",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("big_gift")
-}],
-"loop": true,
-"name": &"big_gift",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("hot_chocolate")
-}],
-"loop": true,
-"name": &"hot_chocolate",
 "speed": 5.0
 }]
 

@@ -1,25 +1,20 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bucq04ukrw0a"]
 
-[ext_resource type="Script" path="res://code/noise_trap.gd" id="s"]
-[ext_resource type="SpriteFrames" path="res://art/placeholders/object_frames.tres" id="o"]
+[ext_resource type="SpriteFrames" uid="uid://nlwngw28nn1e" path="res://art/placeholders/object_frames.tres" id="o"]
+[ext_resource type="Script" uid="uid://bwbjeyhcq6voi" path="res://code/noise_trap.gd" id="s"]
 
 [sub_resource type="RectangleShape2D" id="area"]
 size = Vector2(54, 30)
 
-[node name="CreakyBoard" type="Area2D"]
+[node name="CreakyBoard" type="Area2D" unique_id=770760499]
 z_index = -895
 collision_layer = 0
 script = ExtResource("s")
-sound_name = "creak"
-loudness = 800.0
-strength = 0.3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1338310788]
 shape = SubResource("area")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1639421109]
 scale = Vector2(6, 6)
 sprite_frames = ExtResource("o")
 animation = &"creaky_board"
-
