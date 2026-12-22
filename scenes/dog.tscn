@@ -1,22 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dqb75anfgexei"]
 
-[ext_resource type="Script" path="res://code/dog.gd" id="s"]
-[ext_resource type="SpriteFrames" path="res://art/character_frames.tres" id="f"]
-[ext_resource type="Script" path="res://code/character_sprite.gd" id="a"]
+[ext_resource type="Script" uid="uid://b7vx3co88prvu" path="res://code/character_sprite.gd" id="a"]
+[ext_resource type="SpriteFrames" uid="uid://csantaframes1" path="res://art/character_frames.tres" id="f"]
+[ext_resource type="Script" uid="uid://b44w21dq084qv" path="res://code/dog.gd" id="s"]
 [ext_resource type="Material" path="res://art/unshaded.tres" id="un"]
-[ext_resource type="Script" path="res://code/vision_cone.gd" id="v"]
+[ext_resource type="Script" uid="uid://jv7tw7mwrni6" path="res://code/vision_cone.gd" id="v"]
 
-[node name="Dog" type="Node2D"]
+[node name="Dog" type="Node2D" unique_id=800300057]
 script = ExtResource("s")
 walk_speed = 150.0
 
-[node name="VisionCone" type="Polygon2D" parent="."]
+[node name="VisionCone" type="Polygon2D" parent="." unique_id=1904994728]
 script = ExtResource("v")
 sight_range = 380.0
 angle = 70.0
 feel_range = 70.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=558189371]
 position = Vector2(0, -30)
 scale = Vector2(6, 6)
 sprite_frames = ExtResource("f")
@@ -24,18 +24,16 @@ animation = &"idle_27"
 script = ExtResource("a")
 character_id = 27
 
-[node name="Thought" type="Label" parent="."]
-material = ExtResource("un")
+[node name="Thought" type="Label" parent="." unique_id=87641038]
 z_index = 900
+material = ExtResource("un")
 offset_left = -200.0
 offset_top = -136.0
 offset_right = 200.0
 offset_bottom = -80.0
-theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
 theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 36
-text = ""
 horizontal_alignment = 1
 vertical_alignment = 2
-

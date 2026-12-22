@@ -11,6 +11,7 @@
 script = ExtResource("s")
 
 [node name="VisionCone" type="Polygon2D" parent="." unique_id=1206601648]
+visible = false
 script = ExtResource("v")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1120648074]

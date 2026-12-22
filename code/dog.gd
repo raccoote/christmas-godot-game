@@ -19,6 +19,7 @@ var distracted := false
 @onready var vision: VisionCone = $VisionCone
 
 func _ready() -> void:
+	vision.visible = false
 	add_to_group("noise_listeners")
 
 func hear_noise(noise_origin: Vector2, loudness: float, strength: float) -> void:

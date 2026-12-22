@@ -41,6 +41,7 @@ var time_to_insomnia := INF
 @onready var vision: VisionCone = $VisionCone
 
 func _ready() -> void:
+	vision.visible = false
 	add_to_group("noise_listeners")
 	add_to_group("sleepers")
 	_fall_asleep()
@@ -64,7 +65,7 @@ func hear_noise(noise_origin: Vector2, loudness: float, strength: float) -> void
 func _physics_process(delta: float) -> void:
 	meter.visible = state == State.SLEEPING and wakefulness > 0.0
 	meter.value = wakefulness
-	vision.visible = state not in [State.SLEEPING, State.WAKING]
+	#vision.visible = state not in [State.SLEEPING, State.WAKING]
 	if state == State.SLEEPING:
 		_sleep(delta)
 		return

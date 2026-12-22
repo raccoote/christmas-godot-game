@@ -125,7 +125,7 @@ lines = PackedStringArray("Santa: What are you looking at? Those presents won\'t
 lines_after_finish = PackedStringArray("Santa: Best Christmas in four hundred years. Don\'t tell the reindeer.")
 
 [node name="AnimatedSprite2D" parent="Santa" index="1"]
-animation = &"idle_6"
+animation = &"santa"
 character_id = 6
 
 [node name="Elf" parent="." unique_id=1591658887 instance=ExtResource("8_2guwv")]

@@ -550,6 +550,10 @@ region = Rect2(32, 128, 16, 16)
 atlas = ExtResource("1_3vyb7")
 region = Rect2(96, 128, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2s06"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(208, 224, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
 atlas = ExtResource("1_3vyb7")
 region = Rect2(112, 0, 16, 16)
@@ -1690,6 +1694,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"right_9",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2s06")
+}],
+"loop": 1,
+"name": &"santa",
 "speed": 5.0
 }, {
 "frames": [{

@@ -2,110 +2,51 @@
 
 [ext_resource type="Texture2D" uid="uid://bcucmkyprq5tf" path="res://art/spritesheet.png" id="sheet"]
 
-[sub_resource type="Gradient" id="bricks_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.28, 0.36, 0.64, 0.72)
-colors = PackedColorArray(0.565, 0.137, 0.255, 1, 0, 0, 0, 0, 0.882, 0.792, 0.49, 1, 0, 0, 0, 0, 0.353, 0.478, 0.502, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_biy61"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 208, 16, 16)
 
-[sub_resource type="GradientTexture2D" id="bricks"]
-gradient = SubResource("bricks_g")
-width = 11
-height = 5
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsico"]
+atlas = ExtResource("sheet")
+region = Rect2(208, 256, 32, 32)
 
-[sub_resource type="Gradient" id="motorcycle_honk_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.2, 0.78)
-colors = PackedColorArray(0.29, 0.188, 0.165, 1, 0.882, 0.792, 0.49, 1, 0.29, 0.188, 0.165, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_0oq5y"]
+atlas = ExtResource("sheet")
+region = Rect2(208, 224, 32, 32)
 
-[sub_resource type="GradientTexture2D" id="motorcycle_honk"]
-gradient = SubResource("motorcycle_honk_g")
-width = 42
-height = 12
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5dpi"]
+atlas = ExtResource("sheet")
+region = Rect2(272, 160, 16, 16)
 
-[sub_resource type="Gradient" id="motorcycle_idle_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.2, 0.78)
-colors = PackedColorArray(0.29, 0.188, 0.165, 1, 0.565, 0.137, 0.255, 1, 0.29, 0.188, 0.165, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_8u5kb"]
+atlas = ExtResource("sheet")
+region = Rect2(272, 176, 16, 16)
 
-[sub_resource type="GradientTexture2D" id="motorcycle_idle"]
-gradient = SubResource("motorcycle_idle_g")
-width = 42
-height = 12
-
-[sub_resource type="Gradient" id="roomba_beep_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.4, 0.8, 0.97)
-colors = PackedColorArray(0.878, 0.271, 0.353, 1, 0.176, 0.227, 0.267, 1, 0.624, 0.722, 0.753, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="roomba_beep"]
-gradient = SubResource("roomba_beep_g")
-width = 16
-height = 11
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="Gradient" id="roomba_clean_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.25, 0.8, 0.97)
-colors = PackedColorArray(0.353, 0.478, 0.502, 1, 0.176, 0.227, 0.267, 1, 0.624, 0.722, 0.753, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="roomba_clean"]
-gradient = SubResource("roomba_clean_g")
-width = 16
-height = 11
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="Gradient" id="squeaky_toy_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.35, 0.95)
-colors = PackedColorArray(0.878, 0.49, 0.314, 1, 0.882, 0.792, 0.49, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="squeaky_toy"]
-gradient = SubResource("squeaky_toy_g")
-width = 8
-height = 8
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
+[sub_resource type="AtlasTexture" id="AtlasTexture_b18gf"]
+atlas = ExtResource("sheet")
+region = Rect2(272, 192, 16, 16)
 
 [sub_resource type="AtlasTexture" id="tv"]
 atlas = ExtResource("sheet")
 region = Rect2(256, 160, 16, 16)
 
-[sub_resource type="Gradient" id="washer_off_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.45, 0.6)
-colors = PackedColorArray(0.353, 0.478, 0.502, 1, 0.29, 0.188, 0.165, 1, 0.961, 0.941, 0.878, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_vua4q"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 144, 16, 16)
 
-[sub_resource type="GradientTexture2D" id="washer_off"]
-gradient = SubResource("washer_off_g")
-width = 14
-height = 17
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
+[sub_resource type="AtlasTexture" id="AtlasTexture_enmp2"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 176, 16, 16)
 
-[sub_resource type="Gradient" id="washer_on_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.45, 0.6)
-colors = PackedColorArray(0.624, 0.816, 1, 1, 0.29, 0.188, 0.165, 1, 0.961, 0.941, 0.878, 1)
-
-[sub_resource type="GradientTexture2D" id="washer_on"]
-gradient = SubResource("washer_on_g")
-width = 14
-height = 17
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
+[sub_resource type="AtlasTexture" id="AtlasTexture_q838u"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 192, 16, 16)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("bricks")
+"texture": SubResource("AtlasTexture_biy61")
 }],
 "loop": 1,
 "name": &"bricks",
@@ -118,7 +59,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("motorcycle_honk")
+"texture": SubResource("AtlasTexture_gsico")
 }],
 "loop": 1,
 "name": &"motorcycle_honk",
@@ -126,7 +67,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("motorcycle_idle")
+"texture": SubResource("AtlasTexture_0oq5y")
 }],
 "loop": 1,
 "name": &"motorcycle_idle",
@@ -134,7 +75,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("roomba_beep")
+"texture": SubResource("AtlasTexture_y5dpi")
 }],
 "loop": 1,
 "name": &"roomba_beep",
@@ -142,7 +83,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("roomba_clean")
+"texture": SubResource("AtlasTexture_8u5kb")
 }],
 "loop": 1,
 "name": &"roomba_clean",
@@ -150,7 +91,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("squeaky_toy")
+"texture": SubResource("AtlasTexture_b18gf")
 }],
 "loop": 1,
 "name": &"squeaky_toy",
@@ -166,7 +107,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("tv")
+"texture": SubResource("AtlasTexture_vua4q")
 }],
 "loop": 1,
 "name": &"tv_on",
@@ -174,7 +115,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("washer_off")
+"texture": SubResource("AtlasTexture_enmp2")
 }],
 "loop": 1,
 "name": &"washer_off",
@@ -182,7 +123,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("washer_on")
+"texture": SubResource("AtlasTexture_q838u")
 }],
 "loop": 1,
 "name": &"washer_on",
