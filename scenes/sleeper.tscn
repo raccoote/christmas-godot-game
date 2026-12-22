@@ -1,44 +1,44 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dt7m0xxtav0e0"]
 
-[ext_resource type="Script" path="res://code/sleeper.gd" id="s"]
-[ext_resource type="SpriteFrames" path="res://art/character_frames.tres" id="f"]
-[ext_resource type="Script" path="res://code/character_sprite.gd" id="a"]
+[ext_resource type="Script" uid="uid://b7vx3co88prvu" path="res://code/character_sprite.gd" id="a"]
+[ext_resource type="SpriteFrames" uid="uid://csantaframes1" path="res://art/character_frames.tres" id="f"]
+[ext_resource type="Script" uid="uid://do4w7rnh5drh6" path="res://code/sleeper.gd" id="s"]
+[ext_resource type="Theme" uid="uid://bwj1fs0s2mr0l" path="res://art/ui_theme.tres" id="theme"]
 [ext_resource type="Material" path="res://art/unshaded.tres" id="un"]
-[ext_resource type="Script" path="res://code/vision_cone.gd" id="v"]
-[ext_resource type="Theme" path="res://art/ui_theme.tres" id="theme"]
+[ext_resource type="Script" uid="uid://jv7tw7mwrni6" path="res://code/vision_cone.gd" id="v"]
 
-[node name="Sleeper" type="Node2D"]
+[node name="Sleeper" type="Node2D" unique_id=1615847961]
 script = ExtResource("s")
 
-[node name="VisionCone" type="Polygon2D" parent="."]
+[node name="VisionCone" type="Polygon2D" parent="." unique_id=1206601648]
 script = ExtResource("v")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1120648074]
 position = Vector2(0, -30)
 scale = Vector2(6, 6)
 sprite_frames = ExtResource("f")
-animation = &"idle_11"
+animation = &"side_25"
 script = ExtResource("a")
 character_id = 11
 
-[node name="Thought" type="Label" parent="."]
-material = ExtResource("un")
+[node name="Thought" type="Label" parent="." unique_id=1142527181]
 z_index = 900
+material = ExtResource("un")
 offset_left = -200.0
 offset_top = -136.0
 offset_right = 200.0
 offset_bottom = -80.0
-theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
 theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 36
 text = "Zzz"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Meter" type="ProgressBar" parent="."]
-material = ExtResource("un")
+[node name="Meter" type="ProgressBar" parent="." unique_id=1552462856]
 z_index = 900
+material = ExtResource("un")
 offset_left = -48.0
 offset_top = -160.0
 offset_right = 48.0
@@ -47,4 +47,3 @@ theme = ExtResource("theme")
 max_value = 1.0
 step = 0.001
 show_percentage = false
-

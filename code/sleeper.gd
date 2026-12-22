@@ -102,7 +102,7 @@ func _fall_asleep() -> void:
 	if type == Type.INSOMNIAC:
 		time_to_insomnia = randf_range(insomnia_time.x, insomnia_time.y)
 	_set_state(State.SLEEPING)
-	anim.play_pose("sleep")
+	anim.play_pose("side")
 
 ## Runs when he has nothing left to wait for and nowhere left to walk.
 func _choose_next_step() -> void:
