@@ -1,19 +1,47 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://nlwngw28nn1e"]
 
 [ext_resource type="Texture2D" uid="uid://bcucmkyprq5tf" path="res://art/spritesheet.png" id="sheet"]
 
-[sub_resource type="Gradient" id="roomba_clean_g"]
+[sub_resource type="Gradient" id="bricks_g"]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.25, 0.8, 0.97)
-colors = PackedColorArray(0.353, 0.478, 0.502, 1, 0.176, 0.227, 0.267, 1, 0.624, 0.722, 0.753, 1, 0, 0, 0, 0)
+offsets = PackedFloat32Array(0, 0.28, 0.36, 0.64, 0.72)
+colors = PackedColorArray(0.565, 0.137, 0.255, 1, 0, 0, 0, 0, 0.882, 0.792, 0.49, 1, 0, 0, 0, 0, 0.353, 0.478, 0.502, 1)
 
-[sub_resource type="GradientTexture2D" id="roomba_clean"]
-gradient = SubResource("roomba_clean_g")
-width = 16
-height = 11
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
+[sub_resource type="GradientTexture2D" id="bricks"]
+gradient = SubResource("bricks_g")
+width = 11
+height = 5
+
+[sub_resource type="Gradient" id="creaky_board_g"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.5, 0.6, 0.85)
+colors = PackedColorArray(0.235, 0.149, 0.125, 1, 0.541, 0.353, 0.251, 1, 0.235, 0.149, 0.125, 1, 0.541, 0.353, 0.251, 1, 0.235, 0.149, 0.125, 1)
+
+[sub_resource type="GradientTexture2D" id="creaky_board"]
+gradient = SubResource("creaky_board_g")
+width = 15
+height = 6
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="motorcycle_honk_g"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.78)
+colors = PackedColorArray(0.29, 0.188, 0.165, 1, 0.882, 0.792, 0.49, 1, 0.29, 0.188, 0.165, 1)
+
+[sub_resource type="GradientTexture2D" id="motorcycle_honk"]
+gradient = SubResource("motorcycle_honk_g")
+width = 42
+height = 12
+
+[sub_resource type="Gradient" id="motorcycle_idle_g"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.78)
+colors = PackedColorArray(0.29, 0.188, 0.165, 1, 0.565, 0.137, 0.255, 1, 0.29, 0.188, 0.165, 1)
+
+[sub_resource type="GradientTexture2D" id="motorcycle_idle"]
+gradient = SubResource("motorcycle_idle_g")
+width = 42
+height = 12
 
 [sub_resource type="Gradient" id="roomba_beep_g"]
 interpolation_mode = 1
@@ -28,25 +56,35 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[sub_resource type="Gradient" id="motorcycle_idle_g"]
+[sub_resource type="Gradient" id="roomba_clean_g"]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.2, 0.78)
-colors = PackedColorArray(0.29, 0.188, 0.165, 1, 0.565, 0.137, 0.255, 1, 0.29, 0.188, 0.165, 1)
+offsets = PackedFloat32Array(0, 0.25, 0.8, 0.97)
+colors = PackedColorArray(0.353, 0.478, 0.502, 1, 0.176, 0.227, 0.267, 1, 0.624, 0.722, 0.753, 1, 0, 0, 0, 0)
 
-[sub_resource type="GradientTexture2D" id="motorcycle_idle"]
-gradient = SubResource("motorcycle_idle_g")
-width = 42
-height = 12
+[sub_resource type="GradientTexture2D" id="roomba_clean"]
+gradient = SubResource("roomba_clean_g")
+width = 16
+height = 11
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
-[sub_resource type="Gradient" id="motorcycle_honk_g"]
+[sub_resource type="Gradient" id="squeaky_toy_g"]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.2, 0.78)
-colors = PackedColorArray(0.29, 0.188, 0.165, 1, 0.882, 0.792, 0.49, 1, 0.29, 0.188, 0.165, 1)
+offsets = PackedFloat32Array(0, 0.35, 0.95)
+colors = PackedColorArray(0.878, 0.49, 0.314, 1, 0.882, 0.792, 0.49, 1, 0, 0, 0, 0)
 
-[sub_resource type="GradientTexture2D" id="motorcycle_honk"]
-gradient = SubResource("motorcycle_honk_g")
-width = 42
-height = 12
+[sub_resource type="GradientTexture2D" id="squeaky_toy"]
+gradient = SubResource("squeaky_toy_g")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="AtlasTexture" id="tv"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 160, 16, 16)
 
 [sub_resource type="Gradient" id="washer_off_g"]
 interpolation_mode = 1
@@ -64,7 +102,7 @@ fill_to = Vector2(1, 0.5)
 [sub_resource type="Gradient" id="washer_on_g"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.45, 0.6)
-colors = PackedColorArray(0.624, 0.816, 1.0, 1, 0.29, 0.188, 0.165, 1, 0.961, 0.941, 0.878, 1)
+colors = PackedColorArray(0.624, 0.816, 1, 1, 0.29, 0.188, 0.165, 1, 0.961, 0.941, 0.878, 1)
 
 [sub_resource type="GradientTexture2D" id="washer_on"]
 gradient = SubResource("washer_on_g")
@@ -74,83 +112,85 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[sub_resource type="Gradient" id="creaky_board_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.2, 0.5, 0.6, 0.85)
-colors = PackedColorArray(0.235, 0.149, 0.125, 1, 0.541, 0.353, 0.251, 1, 0.235, 0.149, 0.125, 1, 0.541, 0.353, 0.251, 1, 0.235, 0.149, 0.125, 1)
-
-[sub_resource type="GradientTexture2D" id="creaky_board"]
-gradient = SubResource("creaky_board_g")
-width = 15
-height = 6
-fill_to = Vector2(0, 1)
-
-[sub_resource type="Gradient" id="squeaky_toy_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.35, 0.95)
-colors = PackedColorArray(0.878, 0.49, 0.314, 1, 0.882, 0.792, 0.49, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="squeaky_toy"]
-gradient = SubResource("squeaky_toy_g")
-width = 8
-height = 8
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="Gradient" id="bricks_g"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.28, 0.36, 0.64, 0.72)
-colors = PackedColorArray(0.565, 0.137, 0.255, 1, 0, 0, 0, 0, 0.882, 0.792, 0.49, 1, 0, 0, 0, 0, 0.353, 0.478, 0.502, 1)
-
-[sub_resource type="GradientTexture2D" id="bricks"]
-gradient = SubResource("bricks_g")
-width = 11
-height = 5
-
-[sub_resource type="AtlasTexture" id="tv"]
-atlas = ExtResource("sheet")
-region = Rect2(256, 160, 16, 16)
-
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("roomba_clean")
+"texture": SubResource("bricks")
 }],
-"loop": true,
-"name": &"roomba_clean",
+"loop": 1,
+"name": &"bricks",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("roomba_beep")
+"texture": SubResource("creaky_board")
 }],
-"loop": true,
-"name": &"roomba_beep",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("motorcycle_idle")
-}],
-"loop": true,
-"name": &"motorcycle_idle",
+"loop": 1,
+"name": &"creaky_board",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("motorcycle_honk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"motorcycle_honk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("motorcycle_idle")
+}],
+"loop": 1,
+"name": &"motorcycle_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("roomba_beep")
+}],
+"loop": 1,
+"name": &"roomba_beep",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("roomba_clean")
+}],
+"loop": 1,
+"name": &"roomba_clean",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("squeaky_toy")
+}],
+"loop": 1,
+"name": &"squeaky_toy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("tv")
+}],
+"loop": 1,
+"name": &"tv_off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("tv")
+}],
+"loop": 1,
+"name": &"tv_on",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("washer_off")
 }],
-"loop": true,
+"loop": 1,
 "name": &"washer_off",
 "speed": 5.0
 }, {
@@ -158,47 +198,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("washer_on")
 }],
-"loop": true,
+"loop": 1,
 "name": &"washer_on",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("creaky_board")
-}],
-"loop": true,
-"name": &"creaky_board",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("squeaky_toy")
-}],
-"loop": true,
-"name": &"squeaky_toy",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("bricks")
-}],
-"loop": true,
-"name": &"bricks",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("tv")
-}],
-"loop": true,
-"name": &"tv_on",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("tv")
-}],
-"loop": true,
-"name": &"tv_off",
 "speed": 5.0
 }]
