@@ -9,8 +9,7 @@ size = Vector2(260, 220)
 y_sort_enabled = true
 collision_layer = 0
 script = ExtResource("s")
-first_gift = Vector2(-30, 100)
-gift_step = Vector2(100, 0)
+first_gift = Vector2(-40, 70)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=528276170]
 shape = SubResource("area")

@@ -11,6 +11,7 @@ func _ready() -> void:
 	super()
 	var stars: int = Game.stars.get(level_id, 0)
 	sign_label.text = "%s\n%s" % [house_name, "★".repeat(stars) + "☆".repeat(3 - stars) if _is_open() else "Locked"]
+	sign_label.add_theme_font_override("font", load("res://fonts/seguisym.ttf"))
 
 func get_prompt(_player: Player) -> String:
 	return "Enter" if _is_open() else "Locked"

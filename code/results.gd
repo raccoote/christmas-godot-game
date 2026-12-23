@@ -5,6 +5,9 @@ extends CanvasLayer
 func _ready() -> void:
 	%Retry.pressed.connect(func() -> void: Game.go_to(Level.current.scene_file_path))
 	%Village.pressed.connect(Game.go_to.bind(Game.VILLAGE))
+	var star_font := load("res://fonts/seguisym.ttf")
+	%Stars.add_theme_font_override("font", star_font)
+	%Details.add_theme_font_override("font", star_font)
 
 func show_result(house: House, won: bool) -> void:
 	get_tree().paused = true
