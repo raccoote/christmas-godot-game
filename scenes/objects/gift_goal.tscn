@@ -1,16 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bmktw7ayyqq3y"]
 
-[ext_resource type="Script" path="res://code/gift_goal.gd" id="s"]
+[ext_resource type="Script" uid="uid://bvnnwtidkw2ya" path="res://code/gift_goal.gd" id="s"]
 
 [sub_resource type="RectangleShape2D" id="area"]
 size = Vector2(260, 220)
 
-[node name="GiftGoal" type="Area2D"]
+[node name="GiftGoal" type="Area2D" unique_id=1306660575]
+y_sort_enabled = true
 collision_layer = 0
 script = ExtResource("s")
-y_sort_enabled = true
+first_gift = Vector2(-30, 100)
+gift_step = Vector2(100, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=528276170]
 shape = SubResource("area")
-

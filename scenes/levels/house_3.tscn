@@ -5,14 +5,14 @@
 [ext_resource type="Script" uid="uid://dajuqhpxjh6by" path="res://code/trail_manager.gd" id="3_hgfhu"]
 [ext_resource type="Texture2D" uid="uid://bnyp8vkqdf3hr" path="res://art/trail.png" id="4_j287v"]
 [ext_resource type="PackedScene" uid="uid://b6ci61rjk4tyh" path="res://scenes/player.tscn" id="5_e224w"]
-[ext_resource type="PackedScene" path="res://scenes/objects/hide_spot.tscn" id="6_3p7v2"]
+[ext_resource type="PackedScene" uid="uid://iuwj64snicdo" path="res://scenes/objects/hide_spot.tscn" id="6_3p7v2"]
 [ext_resource type="Texture2D" uid="uid://bcucmkyprq5tf" path="res://art/spritesheet.png" id="7_577ee"]
 [ext_resource type="PackedScene" uid="uid://dt7m0xxtav0e0" path="res://scenes/sleeper.tscn" id="8_evyr4"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lamp.tscn" id="9_fkt33"]
 [ext_resource type="PackedScene" uid="uid://dh6lny1alnrsv" path="res://scenes/objects/bricks.tscn" id="10_dwe4h"]
 [ext_resource type="PackedScene" path="res://scenes/objects/device.tscn" id="11_kn0ra"]
 [ext_resource type="PackedScene" uid="uid://bucq04ukrw0a" path="res://scenes/objects/creaky_board.tscn" id="12_xxrfd"]
-[ext_resource type="PackedScene" path="res://scenes/objects/gift_goal.tscn" id="13_j1joo"]
+[ext_resource type="PackedScene" uid="uid://bmktw7ayyqq3y" path="res://scenes/objects/gift_goal.tscn" id="13_j1joo"]
 [ext_resource type="PackedScene" uid="uid://dqb75anfgexei" path="res://scenes/dog.tscn" id="14_hg8i1"]
 [ext_resource type="PackedScene" path="res://scenes/roomba.tscn" id="15_dn16d"]
 [ext_resource type="PackedScene" uid="uid://bj22jjgjmb5gf" path="res://scenes/santa.tscn" id="16_fdh0y"]
@@ -32,7 +32,7 @@ size = Vector2(55, 18)
 size = Vector2(100, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cfxic"]
-size = Vector2(168, 42)
+size = Vector2(168, 174)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yxlus"]
 size = Vector2(192, 50)
@@ -56,7 +56,7 @@ level_id = "house_3"
 presents_needed = 6
 star_time_left = 100.0
 outro = PackedStringArray("Santa: Was the dog friendly at least?", "Santa: Good. Off we go!")
-title = "Grandma's Gadgets"
+title = "Grandma's Oh So Cozy Cottage"
 intro = PackedStringArray("Santa: I love the coquette style on this one! Grandma and grandson are super sweet.", "Santa: She has left every machine running. Switch them off before they wake somebody.", "Santa: Or switch one on, far away from where you want to be. Think like a criminal.")
 
 [node name="FloorTilemap" type="TileMapLayer" parent="." unique_id=1623206950]
@@ -96,50 +96,84 @@ player_index = 2
 [node name="FlowerPot" parent="HideSpots" unique_id=1814320251 instance=ExtResource("6_3p7v2")]
 position = Vector2(436, 117)
 
-[node name="CollisionShape2D" parent="HideSpots/FlowerPot" index="0"]
+[node name="CollisionShape2D" parent="HideSpots/FlowerPot" index="0" unique_id=2097801395]
 shape = SubResource("RectangleShape2D_57vx0")
 
 [node name="Bathtub" parent="HideSpots" unique_id=1532533247 instance=ExtResource("6_3p7v2")]
 position = Vector2(626, 308)
 
-[node name="CollisionShape2D" parent="HideSpots/Bathtub" index="0"]
+[node name="CollisionShape2D" parent="HideSpots/Bathtub" index="0" unique_id=2097801395]
 shape = SubResource("RectangleShape2D_cjm0q")
 
 [node name="Desk" parent="HideSpots" unique_id=1762046085 instance=ExtResource("6_3p7v2")]
 position = Vector2(1260, 129)
 
-[node name="CollisionShape2D" parent="HideSpots/Desk" index="0"]
+[node name="CollisionShape2D" parent="HideSpots/Desk" index="0" unique_id=2097801395]
+shape = SubResource("RectangleShape2D_cfxic")
+
+[node name="Desk3" parent="HideSpots" unique_id=959221360 instance=ExtResource("6_3p7v2")]
+position = Vector2(307, 480)
+
+[node name="CollisionShape2D" parent="HideSpots/Desk3" index="0" unique_id=2097801395]
+position = Vector2(-209, -114)
+shape = SubResource("RectangleShape2D_cfxic")
+
+[node name="Desk4" parent="HideSpots" unique_id=1310478204 instance=ExtResource("6_3p7v2")]
+position = Vector2(2317, 387)
+
+[node name="CollisionShape2D" parent="HideSpots/Desk4" index="0" unique_id=2097801395]
+position = Vector2(-209, -114)
 shape = SubResource("RectangleShape2D_cfxic")
 
 [node name="BehindCouch" parent="HideSpots" unique_id=2010424245 instance=ExtResource("6_3p7v2")]
 position = Vector2(1824, 299)
 
-[node name="CollisionShape2D" parent="HideSpots/BehindCouch" index="0"]
+[node name="CollisionShape2D" parent="HideSpots/BehindCouch" index="0" unique_id=2097801395]
 shape = SubResource("RectangleShape2D_yxlus")
 
 [node name="FlowerPot2" parent="HideSpots" unique_id=1942009271 instance=ExtResource("6_3p7v2")]
 position = Vector2(2356, 117)
 
-[node name="CollisionShape2D" parent="HideSpots/FlowerPot2" index="0"]
+[node name="CollisionShape2D" parent="HideSpots/FlowerPot2" index="0" unique_id=2097801395]
 shape = SubResource("RectangleShape2D_o1kh8")
 
 [node name="BehindCouch2" parent="HideSpots" unique_id=1942458120 instance=ExtResource("6_3p7v2")]
 position = Vector2(672, 1067)
 
-[node name="CollisionShape2D" parent="HideSpots/BehindCouch2" index="0"]
+[node name="CollisionShape2D" parent="HideSpots/BehindCouch2" index="0" unique_id=2097801395]
 shape = SubResource("RectangleShape2D_7k1g6")
 
 [node name="Fridge" parent="HideSpots" unique_id=463801947 instance=ExtResource("6_3p7v2")]
 position = Vector2(1296, 930)
 
-[node name="CollisionShape2D" parent="HideSpots/Fridge" index="0"]
+[node name="CollisionShape2D" parent="HideSpots/Fridge" index="0" unique_id=2097801395]
 shape = SubResource("RectangleShape2D_05ogd")
 
 [node name="KitchenPlant" parent="HideSpots" unique_id=1555932583 instance=ExtResource("6_3p7v2")]
 position = Vector2(1968, 925)
 
-[node name="CollisionShape2D" parent="HideSpots/KitchenPlant" index="0"]
+[node name="CollisionShape2D" parent="HideSpots/KitchenPlant" index="0" unique_id=2097801395]
 shape = SubResource("RectangleShape2D_sjccq")
+
+[node name="Desk5" parent="HideSpots" unique_id=1173005291 instance=ExtResource("6_3p7v2")]
+position = Vector2(1260, 129)
+
+[node name="CollisionShape2D" parent="HideSpots/Desk5" index="0" unique_id=2097801395]
+position = Vector2(237, 454)
+shape = SubResource("RectangleShape2D_cfxic")
+
+[node name="Desk2" parent="HideSpots" unique_id=1001702308 instance=ExtResource("6_3p7v2")]
+position = Vector2(403, 1092)
+
+[node name="CollisionShape2D" parent="HideSpots/Desk2" index="0" unique_id=2097801395]
+position = Vector2(-209, -114)
+shape = SubResource("RectangleShape2D_cfxic")
+
+[node name="FlowerPot3" parent="HideSpots" unique_id=1706850058 instance=ExtResource("6_3p7v2")]
+position = Vector2(-1558, -1278)
+
+[node name="CollisionShape2D" parent="HideSpots/FlowerPot3" index="0" unique_id=2097801395]
+shape = SubResource("RectangleShape2D_57vx0")
 
 [node name="BedCover" type="Sprite2D" parent="." unique_id=121975425]
 position = Vector2(0, 234)
@@ -227,23 +261,15 @@ color = Color(1, 0.75, 0.45, 1)
 
 [node name="GiftGoal" parent="." unique_id=1895883162 instance=ExtResource("13_j1joo")]
 position = Vector2(192, 1054)
-first_gift = Vector2(-145, 50)
-gift_step = Vector2(58, 0)
 
 [node name="GiftGoal2" parent="." unique_id=1895883163 instance=ExtResource("13_j1joo")]
 position = Vector2(127, 377)
-first_gift = Vector2(-145, 50)
-gift_step = Vector2(58, 0)
 
 [node name="GiftGoal3" parent="." unique_id=1895883164 instance=ExtResource("13_j1joo")]
 position = Vector2(2123, 290)
-first_gift = Vector2(-145, 50)
-gift_step = Vector2(58, 0)
 
 [node name="GiftGoal4" parent="." unique_id=1895883165 instance=ExtResource("13_j1joo")]
 position = Vector2(1495, 597)
-first_gift = Vector2(-145, 50)
-gift_step = Vector2(58, 0)
 capacity = 1
 
 [node name="Lamp3" parent="." unique_id=2132610211 instance=ExtResource("9_fkt33")]
@@ -312,6 +338,7 @@ y_sort_enabled = true
 script = ExtResource("17_pjdbn")
 
 [node name="TableItem" parent="Items" unique_id=1577706269 instance=ExtResource("18_1y26i")]
+z_index = 900
 position = Vector2(1488, 888)
 animation = &"hot_chocolate"
 offset = Vector2(0, -5)
@@ -322,6 +349,7 @@ item_to_be_given = "hot_chocolate"
 display = NodePath("../TableItem")
 
 [node name="TableItem2" parent="Items" unique_id=1055806179 instance=ExtResource("18_1y26i")]
+z_index = 900
 position = Vector2(1680, 888)
 animation = &"cookie"
 offset = Vector2(0, -5)
@@ -340,6 +368,7 @@ position = Vector2(1775, 944)
 display = NodePath("../TableItem3")
 
 [node name="TableItem4" parent="Items" unique_id=1567478281 instance=ExtResource("18_1y26i")]
+z_index = 900
 position = Vector2(1878, 888)
 animation = &"milk"
 offset = Vector2(0, -5)
@@ -401,13 +430,28 @@ scale = Vector2(10, 0.25)
 position = Vector2(11686.999, 1572)
 scale = Vector2(100, 0.0625)
 
+[node name="Device" parent="." unique_id=11107114 instance=ExtResource("11_kn0ra")]
+position = Vector2(465, 904)
+
+[node name="Device2" parent="." unique_id=106349833 instance=ExtResource("11_kn0ra")]
+position = Vector2(445, 298)
+
+[node name="Device3" parent="." unique_id=1317090126 instance=ExtResource("11_kn0ra")]
+visible = false
+position = Vector2(1189, 80)
+
 [editable path="HideSpots/FlowerPot"]
 [editable path="HideSpots/Bathtub"]
 [editable path="HideSpots/Desk"]
+[editable path="HideSpots/Desk3"]
+[editable path="HideSpots/Desk4"]
 [editable path="HideSpots/BehindCouch"]
 [editable path="HideSpots/FlowerPot2"]
 [editable path="HideSpots/BehindCouch2"]
 [editable path="HideSpots/Fridge"]
 [editable path="HideSpots/KitchenPlant"]
+[editable path="HideSpots/Desk5"]
+[editable path="HideSpots/Desk2"]
+[editable path="HideSpots/FlowerPot3"]
 [editable path="Sleeper"]
 [editable path="Sleeper2"]

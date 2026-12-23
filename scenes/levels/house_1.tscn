@@ -15,14 +15,15 @@
 [ext_resource type="Script" uid="uid://dl1pwxt8ql1at" path="res://code/house.gd" id="13_house"]
 [ext_resource type="Script" uid="uid://5goy5r1te6tk" path="res://code/hide_spot.gd" id="14_hide"]
 [ext_resource type="PackedScene" uid="uid://bj22jjgjmb5gf" path="res://scenes/santa.tscn" id="15_santa"]
-[ext_resource type="PackedScene" path="res://scenes/objects/gift_goal.tscn" id="16_goal"]
+[ext_resource type="PackedScene" uid="uid://bmktw7ayyqq3y" path="res://scenes/objects/gift_goal.tscn" id="16_goal"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lamp.tscn" id="17_lamp"]
 [ext_resource type="PackedScene" uid="uid://bucq04ukrw0a" path="res://scenes/objects/creaky_board.tscn" id="18_creak"]
 [ext_resource type="PackedScene" uid="uid://7ycap6i5w3ts" path="res://scenes/objects/mistletoe.tscn" id="19_mistletoe"]
 [ext_resource type="PackedScene" path="res://scenes/objects/boundary.tscn" id="20_boundary"]
+[ext_resource type="PackedScene" path="res://scenes/objects/device.tscn" id="21_56gmy"]
 
 [sub_resource type="RectangleShape2D" id="HideShape_Fridge"]
-size = Vector2(96, 24)
+size = Vector2(96, 102)
 
 [sub_resource type="RectangleShape2D" id="HideShape_KitchenPlant"]
 size = Vector2(96, 34)
@@ -40,7 +41,7 @@ size = Vector2(168, 42)
 size = Vector2(96, 72)
 
 [sub_resource type="RectangleShape2D" id="HideShape_ChristmasTree"]
-size = Vector2(60, 58)
+size = Vector2(146, 92)
 
 [sub_resource type="RectangleShape2D" id="HideShape_FlowerPot"]
 size = Vector2(55, 18)
@@ -52,7 +53,7 @@ level_id = "house_1"
 time_limit = 150.0
 star_time_left = 70.0
 outro = PackedStringArray("Santa: He didn\'t even notice! Hop on, I\'m freezing.")
-title = "The Bachelor"
+title = "Index Rudolph Zero"
 intro = PackedStringArray("Santa: Big job tonight! I packed you loads of cool gadgets. Walk on your tippy toes and make sure this guy gets all his presents.", "Santa: Heads up, he loves to stay up with his laptop or TV. If he wakes up, hide!", "Santa: Oh, and grab me some milk and cookies from the kitchen. If you take too long, i\'ll just honk to remind you!")
 
 [node name="FloorTilemap" type="TileMapLayer" parent="." unique_id=2079642146]
@@ -119,13 +120,9 @@ position = Vector2(1680, -228)
 
 [node name="GiftGoal" parent="." unique_id=926137264 instance=ExtResource("16_goal")]
 position = Vector2(392, 131)
-first_gift = Vector2(20, 10)
-gift_step = Vector2(58, 0)
 
 [node name="GiftGoal2" parent="." unique_id=926137265 instance=ExtResource("16_goal")]
 position = Vector2(1301, -84)
-first_gift = Vector2(20, 10)
-gift_step = Vector2(58, 0)
 
 [node name="Santa" parent="." unique_id=621049329 instance=ExtResource("15_santa")]
 position = Vector2(753, 1408)
@@ -162,6 +159,7 @@ collision_mask = 0
 script = ExtResource("14_hide")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/Fridge" unique_id=986266820]
+position = Vector2(0, -39)
 shape = SubResource("HideShape_Fridge")
 debug_color = Color(0.4, 0.8, 0.3, 0.42)
 
@@ -222,6 +220,7 @@ collision_mask = 0
 script = ExtResource("14_hide")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/ChristmasTree" unique_id=1093270510]
+position = Vector2(43, -20)
 shape = SubResource("HideShape_ChristmasTree")
 debug_color = Color(0.4, 0.8, 0.3, 0.42)
 
@@ -285,10 +284,6 @@ offset = Vector2(0, -5)
 position = Vector2(1371, 1392)
 animation = &"gift3"
 offset = Vector2(0, -5)
-
-[node name="Table1" parent="Items" unique_id=811346759 node_paths=PackedStringArray("display") instance=ExtResource("4_jyhfs")]
-position = Vector2(1390, 176)
-display = NodePath("../Item1")
 
 [node name="Table2" parent="Items" unique_id=1579511443 node_paths=PackedStringArray("display") instance=ExtResource("4_jyhfs")]
 position = Vector2(1583, 176)
@@ -355,3 +350,17 @@ scale = Vector2(10, 0.25)
 [node name="BoundaryBottom" parent="." unique_id=2100000004 instance=ExtResource("20_boundary")]
 position = Vector2(1064, 1019)
 scale = Vector2(10, 0.25)
+
+[node name="Device" parent="." unique_id=475857641 instance=ExtResource("21_56gmy")]
+position = Vector2(379, -250)
+
+[node name="Device2" parent="." unique_id=1428552809 instance=ExtResource("21_56gmy")]
+position = Vector2(831, -240)
+
+[node name="Device3" parent="." unique_id=854067654 instance=ExtResource("21_56gmy")]
+visible = false
+position = Vector2(1390, -318)
+
+[node name="Device4" parent="." unique_id=857466138 instance=ExtResource("21_56gmy")]
+z_index = 500
+position = Vector2(1395, 109)

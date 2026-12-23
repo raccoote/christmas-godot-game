@@ -1,16 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://iuwj64snicdo"]
 
-[ext_resource type="Script" path="res://code/hide_spot.gd" id="s"]
+[ext_resource type="Script" uid="uid://5goy5r1te6tk" path="res://code/hide_spot.gd" id="s"]
 
 [sub_resource type="RectangleShape2D" id="area"]
-size = Vector2(96, 60)
+size = Vector2(96, 82)
 
-[node name="HideSpot" type="Area2D"]
+[node name="HideSpot" type="Area2D" unique_id=1156075937]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("s")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2097801395]
+position = Vector2(0, -11)
 shape = SubResource("area")
 debug_color = Color(0.4, 0.8, 0.3, 0.42)
-
