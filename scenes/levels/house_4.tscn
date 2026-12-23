@@ -191,6 +191,18 @@ position = Vector2(2016, 1067)
 [node name="CollisionShape2D" parent="HideSpots/BehindCouch3" index="0" unique_id=2097801395]
 shape = SubResource("RectangleShape2D_forsu")
 
+[node name="Desk7" parent="HideSpots" unique_id=1297323324 instance=ExtResource("6_twkvq")]
+position = Vector2(1341, 874)
+
+[node name="CollisionShape2D" parent="HideSpots/Desk7" index="0" unique_id=2097801395]
+shape = SubResource("RectangleShape2D_st6k2")
+
+[node name="Desk8" parent="HideSpots" unique_id=1436766999 instance=ExtResource("6_twkvq")]
+position = Vector2(1879, 600)
+
+[node name="CollisionShape2D" parent="HideSpots/Desk8" index="0" unique_id=2097801395]
+shape = SubResource("RectangleShape2D_st6k2")
+
 [node name="BedCover" type="Sprite2D" parent="." unique_id=1465809095]
 position = Vector2(0, 234)
 scale = Vector2(6, 6)
@@ -520,6 +532,8 @@ position = Vector2(827, 589)
 [editable path="HideSpots/BehindCouch"]
 [editable path="HideSpots/BehindCouch2"]
 [editable path="HideSpots/BehindCouch3"]
+[editable path="HideSpots/Desk7"]
+[editable path="HideSpots/Desk8"]
 [editable path="Sleeper"]
 [editable path="Sleeper2"]
 [editable path="Sleeper3"]

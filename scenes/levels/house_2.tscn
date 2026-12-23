@@ -232,9 +232,11 @@ region_rect = Rect2(240, 123, 16, 5)
 
 [node name="GiftGoal" parent="." unique_id=936867436 instance=ExtResource("13_dnkxc")]
 position = Vector2(136, 854)
+first_gift = Vector2(-80, 150)
 
 [node name="GiftGoal2" parent="." unique_id=936867437 instance=ExtResource("13_dnkxc")]
 position = Vector2(707, 150)
+first_gift = Vector2(-40, 100)
 capacity = 1
 
 [node name="GiftGoal3" parent="." unique_id=936867438 instance=ExtResource("13_dnkxc")]

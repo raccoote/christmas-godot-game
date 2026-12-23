@@ -123,6 +123,7 @@ position = Vector2(392, 131)
 
 [node name="GiftGoal2" parent="." unique_id=926137265 instance=ExtResource("16_goal")]
 position = Vector2(1301, -84)
+capacity = 1
 
 [node name="Santa" parent="." unique_id=621049329 instance=ExtResource("15_santa")]
 position = Vector2(753, 1408)
