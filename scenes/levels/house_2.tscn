@@ -182,7 +182,7 @@ position = Vector2(144, 150)
 radius = 300.0
 
 [node name="SqueakyToy" parent="." unique_id=1700042902 instance=ExtResource("10_lq8vg")]
-position = Vector2(460, 165)
+position = Vector2(424, 183)
 
 [node name="Bricks" parent="." unique_id=694399355 instance=ExtResource("11_42mrm")]
 position = Vector2(432, 336)

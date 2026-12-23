@@ -61,6 +61,9 @@ func _await_kiss(a: Player, b: Player) -> void:
 	if b.kiss_target == a:
 		b.end_kiss()
 	kissed = true
+	var house := Level.current as House
+	if house != null:
+		house.changed.emit()
 	heart.queue_free()
 
 ## Draws a small red pixel heart as an ImageTexture.

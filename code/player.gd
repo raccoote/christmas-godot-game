@@ -44,6 +44,7 @@ var kiss_left := 0.0
 
 func _ready() -> void:
 	anim.character_id = character_id
+	anim.play_pose("idle")
 
 func _physics_process(delta: float) -> void:
 	safe_left -= delta
