@@ -14,6 +14,7 @@ var patience := 1.0
 var honk_time := 0.0
 
 @onready var house := Level.current as House
+@onready var mistletoe := house.get_node_or_null("Mistletoe")
 @onready var anim: CharacterSprite = $AnimatedSprite2D
 @onready var motorcycle: AnimatedSprite2D = $Motorcycle
 @onready var thought: Label = $Thought
@@ -30,6 +31,11 @@ func interact(player: Player) -> void:
 		player.clear_item()
 		patience = 1.0
 		Sound.play("santa_eat", global_position)
+	elif mistletoe != null and not mistletoe.kissed:
+		var lines := PackedStringArray()
+		lines.append("Santa: Wait, you forgot to kiss under the mistletoe! Go, its for good luck!")
+		Level.current.dialogue.say(lines)
+		return
 	elif _is_everyone_here():
 		house.leave()
 

@@ -17,7 +17,7 @@ func _show_counts() -> void:
 	%Caught.text = "Caught %d×" % house.times_caught
 	%Caught.visible = house.times_caught > 0
 	if house.is_everything_delivered():
-		%Presents.text = "Back to Santa!"
+		%Presents.text = "Kiss under mistletoe" if not house.is_kiss_done() else "Back to Santa!"
 
 func _process(_delta: float) -> void:
 	%Time.text = format_time(house.time_left)

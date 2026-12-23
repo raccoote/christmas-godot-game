@@ -6,6 +6,10 @@
 atlas = ExtResource("sheet")
 region = Rect2(256, 208, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxoyq"]
+atlas = ExtResource("sheet")
+region = Rect2(192, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_gsico"]
 atlas = ExtResource("sheet")
 region = Rect2(208, 256, 32, 32)
@@ -55,6 +59,14 @@ animations = [{
 "frames": [],
 "loop": 1,
 "name": &"creaky_board",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxoyq")
+}],
+"loop": 1,
+"name": &"mistletoe",
 "speed": 5.0
 }, {
 "frames": [{

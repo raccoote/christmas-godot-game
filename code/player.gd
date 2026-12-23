@@ -33,6 +33,8 @@ var dizzy_left := 0.0
 var safe_left := 0.0
 var hide_spot: HideSpot  # set by the spot itself
 var ride: Roomba
+var kiss_target: Player = null
+var kiss_left := 0.0
 
 @onready var anim: CharacterSprite = $AnimatedSprite2D
 @onready var item: ItemSprite = $Item
@@ -49,6 +51,8 @@ func _physics_process(delta: float) -> void:
 	dizzy_left -= delta
 	if dizzy_left > 0.0:
 		_stand_still("dizzy")
+	elif kiss_target != null:
+		_kiss(delta)
 	elif ride != null:
 		_stand_still("ride")
 		if Input.is_action_just_pressed(_action("action")) or not _is_in_view():
@@ -108,6 +112,25 @@ func _throw() -> void:
 	if has_item() and held_item != ItemSprite.BIG_GIFT and Level.current.floor_items.throw(held_item, self):
 		Sound.play("throw", global_position)
 		clear_item()
+
+## The mistletoe takes over: stand still and look at the other player.
+func begin_kiss(other: Player, duration: float) -> void:
+	kiss_target = other
+	kiss_left = duration
+
+func end_kiss() -> void:
+	kiss_target = null
+	kiss_left = 0.0
+
+func _kiss(delta: float) -> void:
+	velocity = Vector2.ZERO
+	sprinting = false
+	kiss_left -= delta
+	var to := kiss_target.global_position - global_position
+	if to != Vector2.ZERO:
+		anim.look(to.normalized())
+	if kiss_left <= 0.0:
+		kiss_target = null
 
 # --- Action button: teammate first, then whatever can be used here, then the floor ---
 

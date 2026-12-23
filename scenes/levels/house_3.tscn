@@ -7,21 +7,22 @@
 [ext_resource type="PackedScene" uid="uid://b6ci61rjk4tyh" path="res://scenes/player.tscn" id="5_e224w"]
 [ext_resource type="PackedScene" path="res://scenes/objects/hide_spot.tscn" id="6_3p7v2"]
 [ext_resource type="Texture2D" uid="uid://bcucmkyprq5tf" path="res://art/spritesheet.png" id="7_577ee"]
-[ext_resource type="PackedScene" path="res://scenes/sleeper.tscn" id="8_evyr4"]
+[ext_resource type="PackedScene" uid="uid://dt7m0xxtav0e0" path="res://scenes/sleeper.tscn" id="8_evyr4"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lamp.tscn" id="9_fkt33"]
-[ext_resource type="PackedScene" path="res://scenes/objects/bricks.tscn" id="10_dwe4h"]
+[ext_resource type="PackedScene" uid="uid://dh6lny1alnrsv" path="res://scenes/objects/bricks.tscn" id="10_dwe4h"]
 [ext_resource type="PackedScene" path="res://scenes/objects/device.tscn" id="11_kn0ra"]
-[ext_resource type="PackedScene" path="res://scenes/objects/creaky_board.tscn" id="12_xxrfd"]
+[ext_resource type="PackedScene" uid="uid://bucq04ukrw0a" path="res://scenes/objects/creaky_board.tscn" id="12_xxrfd"]
 [ext_resource type="PackedScene" path="res://scenes/objects/gift_goal.tscn" id="13_j1joo"]
-[ext_resource type="PackedScene" path="res://scenes/dog.tscn" id="14_hg8i1"]
+[ext_resource type="PackedScene" uid="uid://dqb75anfgexei" path="res://scenes/dog.tscn" id="14_hg8i1"]
 [ext_resource type="PackedScene" path="res://scenes/roomba.tscn" id="15_dn16d"]
-[ext_resource type="PackedScene" path="res://scenes/santa.tscn" id="16_fdh0y"]
+[ext_resource type="PackedScene" uid="uid://bj22jjgjmb5gf" path="res://scenes/santa.tscn" id="16_fdh0y"]
 [ext_resource type="Script" uid="uid://c2ercdcbfy4s0" path="res://code/floor_items.gd" id="17_pjdbn"]
 [ext_resource type="PackedScene" uid="uid://fj2k2nmgnxiu" path="res://scenes/item.tscn" id="18_1y26i"]
 [ext_resource type="PackedScene" uid="uid://cefknccyv615r" path="res://scenes/area_item.tscn" id="19_f6gkm"]
 [ext_resource type="Script" uid="uid://xioq34eodhoq" path="res://code/shared_camera.gd" id="20_fogfd"]
 [ext_resource type="Script" uid="uid://7nqje0r1c0hh" path="res://code/snowfall.gd" id="21_g64ei"]
 [ext_resource type="Texture2D" uid="uid://ce58itu65dapg" path="res://art/snowflakes.png" id="22_v510q"]
+[ext_resource type="PackedScene" uid="uid://7ycap6i5w3ts" path="res://scenes/objects/mistletoe.tscn" id="23_mistletoe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57vx0"]
 size = Vector2(55, 18)
@@ -153,7 +154,7 @@ type = 1
 chase_speed = 190.0
 walk_speed = 130.0
 
-[node name="AnimatedSprite2D" parent="Sleeper" index="1"]
+[node name="AnimatedSprite2D" parent="Sleeper" index="1" unique_id=1120648074]
 animation = &"idle_13"
 character_id = 13
 
@@ -193,7 +194,7 @@ position = Vector2(1488, 156)
 type = 3
 walk_speed = 200.0
 
-[node name="AnimatedSprite2D" parent="Sleeper2" index="1"]
+[node name="AnimatedSprite2D" parent="Sleeper2" index="1" unique_id=1120648074]
 animation = &"idle_14"
 character_id = 14
 
@@ -283,6 +284,10 @@ position = Vector2(1392, 1296)
 [node name="Santa" parent="." unique_id=132997723 instance=ExtResource("16_fdh0y")]
 position = Vector2(816, 1968)
 patience_time = 70.0
+
+[node name="Mistletoe" parent="." unique_id=888003001 instance=ExtResource("23_mistletoe")]
+z_index = 900
+position = Vector2(1004, 508)
 
 [node name="Items" type="Node2D" parent="." unique_id=1589382339]
 y_sort_enabled = true

@@ -11,19 +11,20 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/lamp.tscn" id="9_bfwvc"]
 [ext_resource type="PackedScene" uid="uid://bucq04ukrw0a" path="res://scenes/objects/creaky_board.tscn" id="10_ufie4"]
 [ext_resource type="PackedScene" path="res://scenes/objects/squeaky_toy.tscn" id="11_vrgox"]
-[ext_resource type="PackedScene" path="res://scenes/objects/bricks.tscn" id="12_e0xc5"]
+[ext_resource type="PackedScene" uid="uid://dh6lny1alnrsv" path="res://scenes/objects/bricks.tscn" id="12_e0xc5"]
 [ext_resource type="PackedScene" path="res://scenes/objects/gift_goal.tscn" id="13_u7rvc"]
 [ext_resource type="PackedScene" path="res://scenes/objects/device.tscn" id="14_slvpx"]
-[ext_resource type="PackedScene" path="res://scenes/dog.tscn" id="15_kikfn"]
+[ext_resource type="PackedScene" uid="uid://dqb75anfgexei" path="res://scenes/dog.tscn" id="15_kikfn"]
 [ext_resource type="PackedScene" path="res://scenes/roomba.tscn" id="16_yhrwk"]
 [ext_resource type="PackedScene" path="res://scenes/santa_helper.tscn" id="17_1ev5t"]
-[ext_resource type="PackedScene" path="res://scenes/santa.tscn" id="18_3yksd"]
+[ext_resource type="PackedScene" uid="uid://bj22jjgjmb5gf" path="res://scenes/santa.tscn" id="18_3yksd"]
 [ext_resource type="Script" uid="uid://c2ercdcbfy4s0" path="res://code/floor_items.gd" id="19_rktun"]
 [ext_resource type="PackedScene" uid="uid://fj2k2nmgnxiu" path="res://scenes/item.tscn" id="20_6igqn"]
 [ext_resource type="PackedScene" uid="uid://cefknccyv615r" path="res://scenes/area_item.tscn" id="21_oy62m"]
 [ext_resource type="Script" uid="uid://xioq34eodhoq" path="res://code/shared_camera.gd" id="22_07jl8"]
 [ext_resource type="Script" uid="uid://7nqje0r1c0hh" path="res://code/snowfall.gd" id="23_3acv5"]
 [ext_resource type="Texture2D" uid="uid://ce58itu65dapg" path="res://art/snowflakes.png" id="24_3y2hv"]
+[ext_resource type="PackedScene" uid="uid://7ycap6i5w3ts" path="res://scenes/objects/mistletoe.tscn" id="25_mistletoe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eslb1"]
 size = Vector2(55, 18)
@@ -338,6 +339,10 @@ gift_goal = NodePath("../GiftGoal")
 [node name="Santa" parent="." unique_id=94842205 instance=ExtResource("18_3yksd")]
 position = Vector2(816, 1872)
 patience_time = 65.0
+
+[node name="Mistletoe" parent="." unique_id=888004001 instance=ExtResource("25_mistletoe")]
+z_index = 900
+position = Vector2(1509, 510)
 
 [node name="Items" type="Node2D" parent="." unique_id=1803233390]
 y_sort_enabled = true

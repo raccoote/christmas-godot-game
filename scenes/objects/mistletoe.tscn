@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://7ycap6i5w3ts"]
+
+[ext_resource type="Script" uid="uid://rmfr4sskpcf2" path="res://code/mistletoe.gd" id="mistletoe_script"]
+[ext_resource type="SpriteFrames" uid="uid://nlwngw28nn1e" path="res://art/placeholders/object_frames.tres" id="o"]
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(142, 118)
+
+[node name="Mistletoe" type="Area2D" unique_id=907400707]
+z_index = -895
+collision_layer = 0
+script = ExtResource("mistletoe_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1607253158]
+position = Vector2(-5, 84)
+shape = SubResource("area")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1446560133]
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("o")
+animation = &"mistletoe"

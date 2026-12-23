@@ -20,6 +20,8 @@ var times_caught := 0
 var running := false
 var start_positions: Dictionary[Player, Vector2] = {}
 
+@onready var mistletoe := get_node_or_null("Mistletoe")
+
 func _ready() -> void:
 	time_left = time_limit
 	_add_ui(HUD)
@@ -49,8 +51,16 @@ func deliver_present() -> void:
 
 ## Called by the sleigh once everyone is on board.
 func leave() -> void:
-	if running and is_everything_delivered():
+	if running and is_everything_delivered() and _mistletoe_ok():
 		_finish(true)
+
+## The mistletoe kiss must be shared before the level can end.
+func _mistletoe_ok() -> bool:
+	return mistletoe == null or mistletoe.kissed
+
+## True once the mistletoe kiss has been shared (or there is no mistletoe).
+func is_kiss_done() -> bool:
+	return mistletoe == null or mistletoe.kissed
 
 ## Getting caught puts both players back at the sleigh, so the shared camera never has to split.
 func catch_player(player: Player) -> void:
