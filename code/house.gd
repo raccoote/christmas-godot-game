@@ -18,6 +18,8 @@ var time_left := 0.0
 var presents_delivered := 0
 var times_caught := 0
 var running := false
+var failing := false
+var failure_reason := ""
 var start_positions: Dictionary[Player, Vector2] = {}
 
 @onready var mistletoe := get_node_or_null("Mistletoe")
@@ -62,18 +64,29 @@ func _mistletoe_ok() -> bool:
 func is_kiss_done() -> bool:
 	return mistletoe == null or mistletoe.kissed
 
-## Getting caught puts both players back at the sleigh, so the shared camera never has to split.
-func catch_player(player: Player) -> void:
-	if not running:
+## Getting caught: players flicker and freeze in place, then the level fails after 2 seconds.
+## The catching sleeper stays put and says "Santa?" while the others return to bed.
+func catch_player(player: Player, catcher: Sleeper) -> void:
+	if not running or failing:
 		return
+	failing = true
+	failure_reason = "caught"
 	times_caught += 1
 	Sound.play("caught")
 	player.drop_everything()
 	for each in get_players():
-		each.send_to(start_positions[each])
 		each.safe_left = Player.SAFE_TIME
-	get_tree().call_group("sleepers", "go_back_to_bed")
+		each.get_caught()
+	for each in get_tree().get_nodes_in_group("sleepers"):
+		var sleeper := each as Sleeper
+		if sleeper == catcher:
+			sleeper.stay_and_say("Santa?")
+		else:
+			sleeper.go_back_to_bed()
 	changed.emit()
+	await get_tree().create_timer(2.0).timeout
+	if running:
+		_finish(false)
 
 func count_stars() -> int:
 	return 1 + int(times_caught == 0) + int(time_left >= star_time_left)

@@ -8,7 +8,7 @@ func _ready() -> void:
 
 func show_result(house: House, won: bool) -> void:
 	get_tree().paused = true
-	%Title.text = "Delivered!" if won else "The sun came up..."
+	%Title.text = "Delivered!" if won else ("Oh no! You got caught!" if house.failure_reason == "caught" else "The sun came up...")
 	%Stars.visible = won
 	if won:
 		var stars := house.count_stars()

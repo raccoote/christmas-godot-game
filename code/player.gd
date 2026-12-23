@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 const FOOTSTEP_TIME := 0.3
 const DIZZY_TIME := 1.3
+const CAUGHT_TIME := 2.0   # caught: flicker in place, then level fails after this long
 const BIG_GIFT_SPEED := 0.4      # share of the walking speed when carrying a big present alone
 const HIDDEN_OPACITY := 0.45
 const SAFE_TIME := 4.0           # nobody notices a player who was just caught
@@ -31,6 +32,7 @@ var subpixel_remainder := Vector2.ZERO
 var time_to_footstep := 0.0
 var dizzy_left := 0.0
 var safe_left := 0.0
+var caught_left := 0.0
 var hide_spot: HideSpot  # set by the spot itself
 var ride: Roomba
 var kiss_target: Player = null
@@ -45,11 +47,15 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	safe_left -= delta
+	caught_left -= delta
 	var blinking := safe_left > 0.0 and fmod(safe_left, 0.3) > 0.15
+	if caught_left > 0.0:
+		blinking = fmod(caught_left, 0.1) > 0.05
 	modulate.a = HIDDEN_OPACITY if is_hidden() or blinking else 1.0
 	_show_prompt()
-	dizzy_left -= delta
-	if dizzy_left > 0.0:
+	if caught_left > 0.0:
+		_stand_still("caught")
+	elif dizzy_left > 0.0:
 		_stand_still("dizzy")
 	elif kiss_target != null:
 		_kiss(delta)
@@ -244,6 +250,9 @@ func _bump_into_players() -> void:
 func get_dizzy() -> void:
 	dizzy_left = DIZZY_TIME
 	drop_everything()
+
+func get_caught() -> void:
+	caught_left = CAUGHT_TIME
 
 func _move() -> void:
 	# Rounding every frame would change the speed, so carry the lost fraction into the next frame.

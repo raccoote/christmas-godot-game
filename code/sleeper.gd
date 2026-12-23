@@ -34,6 +34,7 @@ var noise_position := Vector2.ZERO
 var wait_time := 0.0
 var stops_left := 0
 var time_to_insomnia := INF
+var caught := false
 
 @onready var bed_position := global_position
 @onready var anim: CharacterSprite = $AnimatedSprite2D
@@ -66,6 +67,8 @@ func _physics_process(delta: float) -> void:
 	meter.visible = state == State.SLEEPING and wakefulness > 0.0
 	meter.value = wakefulness
 	#vision.visible = state not in [State.SLEEPING, State.WAKING]
+	if caught:
+		return
 	if state == State.SLEEPING:
 		_sleep(delta)
 		return
@@ -138,6 +141,12 @@ func go_back_to_bed() -> void:
 	route.append(bed_position)
 	_set_state(State.RETURNING)
 
+## Stays in place and shows a thought bubble while the level fails.
+func stay_and_say(message: String) -> void:
+	route.clear()
+	caught = true
+	thought.text = message
+
 func _switch_off_nearby_device() -> void:
 	for device: Device in get_tree().get_nodes_in_group("devices"):
 		if device.on and global_position.distance_to(device.global_position) < 200.0:
@@ -155,7 +164,7 @@ func _chase(player: Player) -> void:
 		return
 	route.clear()
 	if Level.current is House:
-		(Level.current as House).catch_player(player)
+		(Level.current as House).catch_player(player, self)
 
 func _wait(delta: float) -> void:
 	wait_time -= delta
