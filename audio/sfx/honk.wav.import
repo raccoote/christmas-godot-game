@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cleb5cnflyw1a"
-path="res://.godot/imported/horn.wav-74fc11fc2e3318e2e8a9ea0c25fc191a.sample"
+path="res://.godot/imported/honk.wav-039f1bbae3744f6ef2a5173cd67c71c6.sample"
 
 [deps]
 
-source_file="res://audio/sfx/horn.wav"
-dest_files=["res://.godot/imported/horn.wav-74fc11fc2e3318e2e8a9ea0c25fc191a.sample"]
+source_file="res://audio/sfx/honk.wav"
+dest_files=["res://.godot/imported/honk.wav-039f1bbae3744f6ef2a5173cd67c71c6.sample"]
 
 [params]
 

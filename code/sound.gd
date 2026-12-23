@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_child(_music_player)
 
 ## Pass a position to make the sound come from a place in the level.
-func play(sound_name: String, at := Vector2.INF) -> void:
+func play(sound_name: String, at := Vector2.INF, volume_db: float = 0.0) -> void:
 	var stream := _get_stream("sfx", sound_name)
 	if stream == null:
 		return
@@ -30,6 +30,7 @@ func play(sound_name: String, at := Vector2.INF) -> void:
 		player.max_distance = HEARING_DISTANCE
 	player.stream = stream
 	player.bus = "Sfx"
+	player.volume_db = volume_db
 	player.finished.connect(player.queue_free)
 	add_child(player)
 	player.play()

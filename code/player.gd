@@ -8,7 +8,7 @@ const HIDDEN_OPACITY := 0.45
 const SAFE_TIME := 4.0           # nobody notices a player who was just caught
 
 # Loudness is how far away a noise can be heard, strength how much it wakes a sleeper right next to it.
-const FOOTSTEP_LOUDNESS := 900.0
+const FOOTSTEP_LOUDNESS := 450.0
 const FOOTSTEP_STRENGTH := 0.1
 const PUT_DOWN_LOUDNESS := 700.0
 const PUT_DOWN_STRENGTH := 0.3
@@ -135,11 +135,11 @@ func _kiss(delta: float) -> void:
 # --- Action button: teammate first, then whatever can be used here, then the floor ---
 
 func _interact() -> void:
-	if _give_to_teammate():
-		return
 	var usable := _find_interactable()
 	if usable != null:
 		usable.interact(self)
+	elif _give_to_teammate():
+		return
 	elif has_item():
 		drop_everything()
 	else:
@@ -211,8 +211,9 @@ func _walk(delta: float) -> void:
 	velocity = direction * speed
 	anim.walk(direction, sprinting)
 	_move()
+	if velocity != Vector2.ZERO:
+		_make_footstep_noise(delta, sprinting)
 	if sprinting:
-		_make_footstep_noise(delta)
 		_bump_into_players()
 
 ## Big presents need a second pair of hands.
@@ -220,11 +221,13 @@ func _has_helper() -> bool:
 	var teammate := _find_teammate(interaction_range)
 	return teammate != null and not teammate.has_item()
 
-func _make_footstep_noise(delta: float) -> void:
+func _make_footstep_noise(delta: float, sprint: bool = false) -> void:
+	var interval := FOOTSTEP_TIME * 2.0 if not sprint else FOOTSTEP_TIME
 	time_to_footstep -= delta
 	if time_to_footstep <= 0.0 and velocity != Vector2.ZERO:
-		time_to_footstep = FOOTSTEP_TIME
-		Sound.play("footstep", global_position)
+		time_to_footstep = interval
+		var vol := -12.0 if not sprint else -6.0
+		Sound.play("footstep", global_position, vol)
 		Level.current.make_noise(global_position, FOOTSTEP_LOUDNESS, FOOTSTEP_STRENGTH)
 
 func _bump_into_players() -> void:
