@@ -252,7 +252,7 @@ color = Color(1, 0.75, 0.45, 1)
 
 [node name="GiftGoal" parent="." unique_id=289252511 instance=ExtResource("13_u7rvc")]
 position = Vector2(1337, 1005)
-first_gift = Vector2(-203, 50)
+first_gift = Vector2(-100, 50)
 gift_step = Vector2(58, 0)
 capacity = 4
 
