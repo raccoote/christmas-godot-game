@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/lamp.tscn" id="17_lamp"]
 [ext_resource type="PackedScene" uid="uid://bucq04ukrw0a" path="res://scenes/objects/creaky_board.tscn" id="18_creak"]
 [ext_resource type="PackedScene" uid="uid://7ycap6i5w3ts" path="res://scenes/objects/mistletoe.tscn" id="19_mistletoe"]
+[ext_resource type="PackedScene" path="res://scenes/objects/boundary.tscn" id="20_boundary"]
 
 [sub_resource type="RectangleShape2D" id="HideShape_Fridge"]
 size = Vector2(96, 24)
@@ -100,6 +101,7 @@ region_rect = Rect2(240, 123, 16, 5)
 
 [node name="Players" type="Node2D" parent="." unique_id=1980835591]
 y_sort_enabled = true
+position = Vector2(-14, 472)
 
 [node name="player1" parent="Players" unique_id=2088127108 instance=ExtResource("2_0wfyh")]
 position = Vector2(961, 1008)
@@ -121,7 +123,7 @@ first_gift = Vector2(20, 10)
 gift_step = Vector2(58, 0)
 
 [node name="Santa" parent="." unique_id=621049329 instance=ExtResource("15_santa")]
-position = Vector2(920, 1330)
+position = Vector2(753, 1408)
 
 [node name="Mistletoe" parent="." unique_id=888001001 instance=ExtResource("19_mistletoe")]
 z_index = 1000
@@ -260,22 +262,22 @@ position = Vector2(534, -336)
 position = Vector2(618, -336)
 
 [node name="Item7" parent="Items" unique_id=1433361098 instance=ExtResource("6_tefeu")]
-position = Vector2(1338, 1292)
+position = Vector2(1228, 1383)
 animation = &"gift2"
 offset = Vector2(0, -5)
 
 [node name="Item8" parent="Items" unique_id=613734254 instance=ExtResource("6_tefeu")]
-position = Vector2(1633, 1344)
+position = Vector2(1523, 1435)
 animation = &"gift5"
 offset = Vector2(0, -5)
 
 [node name="Item9" parent="Items" unique_id=2038114982 instance=ExtResource("6_tefeu")]
-position = Vector2(1446, 1445)
+position = Vector2(1336, 1536)
 animation = &"gift4"
 offset = Vector2(0, -5)
 
 [node name="Item10" parent="Items" unique_id=1742968507 instance=ExtResource("6_tefeu")]
-position = Vector2(1481, 1301)
+position = Vector2(1371, 1392)
 animation = &"gift3"
 offset = Vector2(0, -5)
 
@@ -306,22 +308,22 @@ position = Vector2(617, -238)
 display = NodePath("../Item6")
 
 [node name="Table7" parent="Items" unique_id=943161722 node_paths=PackedStringArray("display") instance=ExtResource("4_jyhfs")]
-position = Vector2(1338, 1227)
+position = Vector2(1228, 1318)
 item_to_be_given = "gift2"
 display = NodePath("../Item7")
 
 [node name="Table8" parent="Items" unique_id=926669887 node_paths=PackedStringArray("display") instance=ExtResource("4_jyhfs")]
-position = Vector2(1633, 1275)
+position = Vector2(1523, 1366)
 item_to_be_given = "gift5"
 display = NodePath("../Item8")
 
 [node name="Table9" parent="Items" unique_id=1560493886 node_paths=PackedStringArray("display") instance=ExtResource("4_jyhfs")]
-position = Vector2(1447, 1378)
+position = Vector2(1337, 1469)
 item_to_be_given = "gift4"
 display = NodePath("../Item9")
 
 [node name="Table10" parent="Items" unique_id=930780237 node_paths=PackedStringArray("display") instance=ExtResource("4_jyhfs")]
-position = Vector2(1481, 1232)
+position = Vector2(1371, 1323)
 item_to_be_given = "gift3"
 display = NodePath("../Item10")
 
@@ -332,3 +334,19 @@ flake_sheet = ExtResource("8_tipki")
 
 [node name="HallBoard3" parent="." unique_id=770760499 instance=ExtResource("18_creak")]
 position = Vector2(814, -96)
+
+[node name="BoundaryLeft" parent="." unique_id=2100000001 instance=ExtResource("20_boundary")]
+position = Vector2(136, 235)
+scale = Vector2(0.25, 10)
+
+[node name="BoundaryRight" parent="." unique_id=2100000002 instance=ExtResource("20_boundary")]
+position = Vector2(2036, 135)
+scale = Vector2(0.25, 10)
+
+[node name="BoundaryTop" parent="." unique_id=2100000003 instance=ExtResource("20_boundary")]
+position = Vector2(1050, -550)
+scale = Vector2(10, 0.25)
+
+[node name="BoundaryBottom" parent="." unique_id=2100000004 instance=ExtResource("20_boundary")]
+position = Vector2(1064, 1019)
+scale = Vector2(10, 0.25)

@@ -70,7 +70,7 @@ func _physics_process(delta: float) -> void:
 		_sleep(delta)
 		return
 	var player: Player = null
-	if state != State.WAKING:
+	if state != State.WAKING and state != State.RETURNING:
 		player = vision.find_player(facing)
 		vision.look(facing, player != null)
 	if player != null:

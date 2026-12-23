@@ -7,8 +7,19 @@
 [ext_resource type="Material" path="res://art/unshaded.tres" id="un"]
 [ext_resource type="Script" uid="uid://jv7tw7mwrni6" path="res://code/vision_cone.gd" id="v"]
 
+[sub_resource type="CircleShape2D" id="SleeperShape"]
+radius = 24.0
+
 [node name="Sleeper" type="Node2D" unique_id=1615847961]
 script = ExtResource("s")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1615847962]
+monitorable = true
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1615847963]
+shape = SubResource("SleeperShape")
+debug_color = Color(0.8, 0.8, 0.8, 0.3)
 
 [node name="VisionCone" type="Polygon2D" parent="." unique_id=1206601648]
 visible = false

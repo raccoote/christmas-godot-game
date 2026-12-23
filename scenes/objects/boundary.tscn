@@ -1,0 +1,15 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://code/boundary.gd" id="1_boundary"]
+
+[sub_resource type="RectangleShape2D" id="BoundaryShape"]
+size = Vector2(200, 200)
+
+[node name="Boundary" type="Area2D"]
+monitoring = true
+monitorable = true
+script = ExtResource("1_boundary")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("BoundaryShape")
+debug_color = Color(1, 0, 0, 0.3)
