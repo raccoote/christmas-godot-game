@@ -1,145 +1,173 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://nspmo04xamtn"]
 
-[ext_resource type="Script" path="res://code/main_menu.gd" id="s"]
-[ext_resource type="Script" path="res://code/volume_slider.gd" id="vol"]
-[ext_resource type="Theme" path="res://art/ui_theme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu_backdrop.tscn" id="b"]
+[ext_resource type="Script" uid="uid://b8fhxgevh7iyu" path="res://code/main_menu.gd" id="s"]
+[ext_resource type="Theme" uid="uid://bwj1fs0s2mr0l" path="res://art/ui_theme.tres" id="theme"]
+[ext_resource type="Script" uid="uid://bf3gt3g0627a7" path="res://code/volume_slider.gd" id="vol"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=519876872]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource("theme")
 script = ExtResource("s")
 
-[node name="Backdrop" parent="." instance=ExtResource("b")]
+[node name="Backdrop" parent="." unique_id=573395939 instance=ExtResource("b")]
 
-[node name="Center" type="CenterContainer" parent="."]
-anchors_preset = 15
+[node name="Center" type="CenterContainer" parent="." unique_id=1113693653]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Box" type="VBoxContainer" parent="Center"]
+[node name="Box" type="VBoxContainer" parent="Center" unique_id=1940892278]
 custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Title" type="Label" parent="Center/Box"]
-theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
+[node name="Title" type="Label" parent="Center/Box" unique_id=455473555]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
 theme_override_constants/outline_size = 28
 theme_override_font_sizes/font_size = 150
 text = "BAD SANTA"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Center/Box"]
-theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
+[node name="Subtitle" type="Label" parent="Center/Box" unique_id=1388402520]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.19, 0.17, 1)
 theme_override_constants/outline_size = 12
-text = "He quit. You deliver."
+text = "its time for you to deliver the presents"
 horizontal_alignment = 1
 
-[node name="Continue" type="Button" parent="Center/Box"]
+[node name="Continue" type="Button" parent="Center/Box" unique_id=2050711208]
 unique_name_in_owner = true
+layout_mode = 2
 text = "Continue"
 
-[node name="NewGame" type="Button" parent="Center/Box"]
+[node name="NewGame" type="Button" parent="Center/Box" unique_id=728787605]
 unique_name_in_owner = true
+layout_mode = 2
 text = "New game"
 
-[node name="Quit" type="Button" parent="Center/Box"]
+[node name="Quit" type="Button" parent="Center/Box" unique_id=1814835866]
 unique_name_in_owner = true
+layout_mode = 2
 text = "Quit"
 
-[node name="Panel" type="PanelContainer" parent="Center/Box"]
+[node name="Panel" type="PanelContainer" parent="Center/Box" unique_id=1122148161]
+layout_mode = 2
 
-[node name="Rows" type="VBoxContainer" parent="Center/Box/Panel"]
+[node name="Rows" type="VBoxContainer" parent="Center/Box/Panel" unique_id=1537477506]
+layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Volumes" type="GridContainer" parent="Center/Box/Panel/Rows"]
-columns = 2
+[node name="Volumes" type="GridContainer" parent="Center/Box/Panel/Rows" unique_id=837839556]
+layout_mode = 2
 theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 10
+columns = 2
 
-[node name="MusicLabel" type="Label" parent="Center/Box/Panel/Rows/Volumes"]
+[node name="MusicLabel" type="Label" parent="Center/Box/Panel/Rows/Volumes" unique_id=2036784782]
+layout_mode = 2
 text = "Music"
 
-[node name="Music" type="HSlider" parent="Center/Box/Panel/Rows/Volumes"]
+[node name="Music" type="HSlider" parent="Center/Box/Panel/Rows/Volumes" unique_id=1171837178]
 custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 script = ExtResource("vol")
 
-[node name="SfxLabel" type="Label" parent="Center/Box/Panel/Rows/Volumes"]
+[node name="SfxLabel" type="Label" parent="Center/Box/Panel/Rows/Volumes" unique_id=631628607]
+layout_mode = 2
 text = "Sounds"
 
-[node name="Sfx" type="HSlider" parent="Center/Box/Panel/Rows/Volumes"]
+[node name="Sfx" type="HSlider" parent="Center/Box/Panel/Rows/Volumes" unique_id=1139537906]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 script = ExtResource("vol")
 bus = "Sfx"
 
-[node name="Controls" type="GridContainer" parent="Center/Box/Panel/Rows"]
-columns = 3
+[node name="Controls" type="GridContainer" parent="Center/Box/Panel/Rows" unique_id=2018207863]
+layout_mode = 2
 theme_override_constants/h_separation = 48
 theme_override_constants/v_separation = 2
+columns = 3
 
-[node name="Cell00" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell00" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=776660397]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = ""
 
-[node name="Cell01" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell01" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=240640225]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Player 1"
 
-[node name="Cell02" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell02" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=998596088]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Player 2"
 
-[node name="Cell10" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell10" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=45235112]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Move"
 
-[node name="Cell11" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell11" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=110328976]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Arrows"
 
-[node name="Cell12" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell12" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=745173461]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "W A S D"
 
-[node name="Cell20" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell20" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=1576044524]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Sprint"
 
-[node name="Cell21" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell21" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=690976241]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = ","
 
-[node name="Cell22" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell22" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=1165206195]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Shift"
 
-[node name="Cell30" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell30" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=9609162]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Action"
 
-[node name="Cell31" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell31" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=261877693]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "."
 
-[node name="Cell32" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell32" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=983284321]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "T"
 
-[node name="Cell40" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell40" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=1603847120]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Throw"
 
-[node name="Cell41" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell41" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=136979689]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "/"
 
-[node name="Cell42" type="Label" parent="Center/Box/Panel/Rows/Controls"]
+[node name="Cell42" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=599575071]
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "R"
-
