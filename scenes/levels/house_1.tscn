@@ -53,7 +53,7 @@ time_limit = 150.0
 star_time_left = 70.0
 outro = PackedStringArray("Santa: He didn\'t even notice! Hop on, I\'m freezing.")
 title = "The Bachelor"
-intro = PackedStringArray("Santa: Four presents, one sleeping man. Put everything under the tree in his living room.", "Santa: No running inside, no throwing things around. If he wakes up, hide!", "Santa: And bring me a cookie from the kitchen now and then. I get... impatient.")
+intro = PackedStringArray("Santa: Big job tonight! I packed you loads of cool gadgets. Walk on your tippy toes and make sure this guy gets all his presents.", "Santa: Heads up, he loves to stay up with his laptop or TV. If he wakes up, hide!", "Santa: Oh, and grab me some milk and cookies from the kitchen. If you take too long, i\'ll just honk to remind you!")
 
 [node name="FloorTilemap" type="TileMapLayer" parent="." unique_id=2079642146]
 y_sort_enabled = true

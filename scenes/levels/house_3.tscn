@@ -55,9 +55,9 @@ script = ExtResource("1_r4it2")
 level_id = "house_3"
 presents_needed = 6
 star_time_left = 100.0
-outro = PackedStringArray("Santa: Did you pet the dog at least?", "Santa: No? Monsters.")
+outro = PackedStringArray("Santa: Was the dog friendly at least?", "Santa: Good. Off we go!")
 title = "Grandma's Gadgets"
-intro = PackedStringArray("Santa: Grandma hears almost nothing. Her grandson barely sleeps at all. And there is a dog.", "Santa: She also left every machine running. Switch them off before they wake somebody.", "Santa: Or switch one on, far away from where you want to be. Think like a criminal.")
+intro = PackedStringArray("Santa: I love the coquette style on this one! Grandma and grandson are super sweet.", "Santa: She has left every machine running. Switch them off before they wake somebody.", "Santa: Or switch one on, far away from where you want to be. Think like a criminal.")
 
 [node name="FloorTilemap" type="TileMapLayer" parent="." unique_id=1623206950]
 y_sort_enabled = true

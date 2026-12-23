@@ -32,7 +32,7 @@ finale = PackedStringArray("Elf: That was the last house. We did it!", "Santa: Y
 title = "The Village"
 music = "village"
 darkness = Color(0.66, 0.68, 0.88, 1)
-intro = PackedStringArray("Santa: Ah. You found me. Sit down, have some snow.", "Santa: I\'m done. Four hundred years of chimneys, and what do I get? One cookie. Sometimes it\'s oatmeal.", "Elf: But... the presents! It\'s Christmas Eve!", "Santa: Then YOU deliver them. I\'ll drive. And I\'ll honk if I get bored.", "Santa: Four houses in this village. Start with the one on the left.")
+intro = PackedStringArray("Santa: Ah. You found me. Sit down kids.", "Santa: I\'m done. Four hundred years of chimneys, and what do I get? One cookie. Sometimes it\'s oatmeal.", "Elf: But... the presents! It\'s Christmas Eve!", "Santa: Then you deliver them. Tonight is your day!", "Santa: There\'s 4 houses in this village. Start with the one on the left.")
 
 [node name="FloorTilemap" type="TileMapLayer" parent="." unique_id=753064734]
 y_sort_enabled = true
@@ -130,7 +130,7 @@ character_id = 6
 
 [node name="Elf" parent="." unique_id=1591658887 instance=ExtResource("8_2guwv")]
 position = Vector2(1008, 912)
-lines = PackedStringArray("Elf: If somebody wakes up, hide! Fridges, bathtubs, behind the couch... One of you per spot.", "Elf: And if you sprint into each other, you\'ll both see stars.")
+lines = PackedStringArray("Elf: If somebody wakes up, hide! Fridges, bathtubs, plants, behind the couch... One of you per spot.", "Elf: And don\'t go running around and making noice! It\'s best if humans don\'t see you.")
 lines_after_finish = PackedStringArray("Elf: You two are the best interns we\'ve ever had.")
 
 [node name="AnimatedSprite2D" parent="Elf" index="1"]
@@ -148,11 +148,11 @@ character_id = 3
 
 [node name="Neighbour" parent="." unique_id=467053505 instance=ExtResource("8_2guwv")]
 position = Vector2(624, 816)
-lines = PackedStringArray("Neighbour: Can\'t sleep. Grandma\'s washing machine runs all night.", "Neighbour: Every time I switch it off, I find it on again. And she always comes to check where the noise is.")
+lines = PackedStringArray("Elf: Can\'t sleep. Neighbour\'s washing machine runs all night.", "Elf: Every time I switch it off, I find it on again. And he always comes to check where the noise is.")
 lines_after_finish = PackedStringArray("Neighbour: It\'s so quiet tonight. I finally slept. Standing up.")
 
 [node name="AnimatedSprite2D" parent="Neighbour" index="1"]
-animation = &"idle_13"
+animation = &"idle_2"
 character_id = 13
 
 [node name="Items" type="Node2D" parent="." unique_id=1372809201]

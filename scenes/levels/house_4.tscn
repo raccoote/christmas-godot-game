@@ -66,7 +66,7 @@ time_limit = 270.0
 star_time_left = 100.0
 outro = PackedStringArray("Santa: HO HO HO! Did you see their faces?", "Santa: Come on. Let\'s go home. I\'m driving. Quietly.")
 title = "The Mansion"
-intro = PackedStringArray("Santa: Last house. Big one. Eight presents, four sleepers, one dog, one robot.", "Santa: You know what? I\'ve been watching you two all night. It looks... kind of fun.", "Santa: I\'m coming in to help. What could go wrong?")
+intro = PackedStringArray("Santa: Last house. It\'s a lot of people so that means lots of presents...", "Bear: I\'ll help you for this one! HO HO HO! ", "Santa: Don\'t forget my yummy snacks! All this motorcycle driving has made me hungry.")
 
 [node name="FloorTilemap" type="TileMapLayer" parent="." unique_id=284442480]
 y_sort_enabled = true

@@ -54,9 +54,9 @@ level_id = "house_2"
 presents_needed = 5
 time_limit = 180.0
 star_time_left = 80.0
-outro = PackedStringArray("Santa: Five presents, zero tears. Not bad.", "Santa: Not good either. Get on.")
+outro = PackedStringArray("Santa: Mission accomplished.")
 title = "The Family"
-intro = PackedStringArray("Santa: A family! Dad sleeps like a normal person. The girl wakes up if you even look at her.", "Santa: She keeps a night light on. It is a lot harder to spot you in the dark...", "Santa: Oh, and watch your feet. Toys everywhere.")
+intro = PackedStringArray("Santa: A family! They are true Santa believers, but no ones meeting me tonight! Dad sleeps like a log, but the girl keeps one eye open.", "Santa: She keeps a night light on. It is a lot harder to spot you in the dark...", "Santa: Oh, and watch your feet. Toys everywhere. One squeaky duck and Christmas is toast.")
 
 [node name="FloorTilemap" type="TileMapLayer" parent="." unique_id=381827073]
 y_sort_enabled = true
