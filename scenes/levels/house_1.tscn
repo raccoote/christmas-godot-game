@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/device.tscn" id="21_56gmy"]
 
 [sub_resource type="RectangleShape2D" id="HideShape_Fridge"]
-size = Vector2(96, 102)
+size = Vector2(96, 107)
 
 [sub_resource type="RectangleShape2D" id="HideShape_KitchenPlant"]
 size = Vector2(96, 34)
@@ -160,7 +160,7 @@ collision_mask = 0
 script = ExtResource("14_hide")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/Fridge" unique_id=986266820]
-position = Vector2(0, -39)
+position = Vector2(0, -41.5)
 shape = SubResource("HideShape_Fridge")
 debug_color = Color(0.4, 0.8, 0.3, 0.42)
 

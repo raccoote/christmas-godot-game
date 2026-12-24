@@ -44,7 +44,7 @@ size = Vector2(55, 18)
 size = Vector2(192, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_05ogd"]
-size = Vector2(96, 24)
+size = Vector2(96, 107)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sjccq"]
 size = Vector2(96, 34)
@@ -147,6 +147,7 @@ shape = SubResource("RectangleShape2D_7k1g6")
 position = Vector2(1296, 930)
 
 [node name="CollisionShape2D" parent="HideSpots/Fridge" index="0" unique_id=2097801395]
+position = Vector2(0, -41.5)
 shape = SubResource("RectangleShape2D_05ogd")
 
 [node name="KitchenPlant" parent="HideSpots" unique_id=1555932583 instance=ExtResource("6_3p7v2")]
