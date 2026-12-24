@@ -143,7 +143,7 @@ position = Vector2(0, -25.5)
 shape = SubResource("RectangleShape2D_5x306")
 
 [node name="Desk6" parent="HideSpots" unique_id=438357593 instance=ExtResource("6_twkvq")]
-position = Vector2(1340, 944)
+position = Vector2(1341, 970)
 
 [node name="CollisionShape2D" parent="HideSpots/Desk6" index="0" unique_id=2097801395]
 position = Vector2(0, -25.5)
@@ -192,7 +192,7 @@ position = Vector2(2016, 1067)
 shape = SubResource("RectangleShape2D_forsu")
 
 [node name="Desk7" parent="HideSpots" unique_id=1297323324 instance=ExtResource("6_twkvq")]
-position = Vector2(1341, 874)
+position = Vector2(1341, 897)
 
 [node name="CollisionShape2D" parent="HideSpots/Desk7" index="0" unique_id=2097801395]
 shape = SubResource("RectangleShape2D_st6k2")
@@ -293,20 +293,25 @@ color = Color(1, 0.75, 0.45, 1)
 
 [node name="GiftGoal" parent="." unique_id=289252511 instance=ExtResource("13_u7rvc")]
 position = Vector2(1337, 1005)
+gift_step = Vector2(80, 0)
 capacity = 4
 
 [node name="GiftGoal2" parent="." unique_id=289252512 instance=ExtResource("13_u7rvc")]
 position = Vector2(1891, 600)
+gift_step = Vector2(80, 0)
 capacity = 1
 
 [node name="GiftGoal3" parent="." unique_id=289252513 instance=ExtResource("13_u7rvc")]
 position = Vector2(145, 383)
+gift_step = Vector2(80, 0)
 
 [node name="GiftGoal4" parent="." unique_id=289252514 instance=ExtResource("13_u7rvc")]
 position = Vector2(1555, 120)
+gift_step = Vector2(80, 0)
 
 [node name="GiftGoal5" parent="." unique_id=289252515 instance=ExtResource("13_u7rvc")]
 position = Vector2(2169, 124)
+gift_step = Vector2(80, 0)
 capacity = 1
 
 [node name="BedCover4" type="Sprite2D" parent="." unique_id=1499257681]

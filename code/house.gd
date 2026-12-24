@@ -17,6 +17,7 @@ const RESULTS := "res://scenes/ui/results.tscn"
 var time_left := 0.0
 var presents_delivered := 0
 var times_caught := 0
+var times_seen := 0
 var running := false
 var failing := false
 var failure_reason := ""
@@ -30,6 +31,8 @@ func _ready() -> void:
 	super()
 	for player in get_players():
 		start_positions[player] = player.global_position
+	for sleeper in get_tree().get_nodes_in_group("sleepers"):
+		sleeper.spotted.connect(func(): times_seen += 1; changed.emit())
 
 func _begin() -> void:
 	running = true

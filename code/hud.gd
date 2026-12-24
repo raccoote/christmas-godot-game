@@ -14,8 +14,8 @@ func _ready() -> void:
 
 func _show_counts() -> void:
 	%Presents.text = "Presents %d / %d" % [house.presents_delivered, house.presents_needed]
-	%Caught.text = "Caught %d×" % house.times_caught
-	%Caught.visible = house.times_caught > 0
+	%Seen.text = "Seen %d×" % house.times_seen
+	%Seen.visible = house.times_seen > 0
 	if house.is_everything_delivered():
 		%Presents.text = "Kiss under mistletoe" if not house.is_kiss_done() else "Back to Santa!"
 

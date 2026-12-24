@@ -3,6 +3,8 @@
 class_name Sleeper
 extends Walker
 
+signal spotted
+
 enum State { SLEEPING, WAKING, INVESTIGATING, SEARCHING, CHASING, RETURNING }
 enum Type { NORMAL, HEAVY, LIGHT, INSOMNIAC }
 
@@ -176,3 +178,5 @@ func _wait(delta: float) -> void:
 func _set_state(new_state: State) -> void:
 	state = new_state
 	thought.text = THOUGHTS[state]
+	if thought.text == "!":
+		spotted.emit()

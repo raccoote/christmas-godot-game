@@ -130,7 +130,7 @@ character_id = 6
 
 [node name="Elf" parent="." unique_id=1591658887 instance=ExtResource("8_2guwv")]
 position = Vector2(1008, 912)
-lines = PackedStringArray("Elf: If somebody wakes up, hide! Fridges, bathtubs, plants, behind the couch... One of you per spot.", "Elf: And don\'t go running around and making noice! It\'s best if humans don\'t see you.")
+lines = PackedStringArray("Elf: If somebody wakes up, hide! Fridges, bathtubs, plants, behind the couch... One of you per spot.", "Elf: And don\'t go around making noise! It\'s best if humans don\'t see you.")
 lines_after_finish = PackedStringArray("Elf: You two are the best interns we\'ve ever had.")
 
 [node name="AnimatedSprite2D" parent="Elf" index="1"]
