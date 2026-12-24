@@ -225,6 +225,17 @@ position = Vector2(43, -20)
 shape = SubResource("HideShape_ChristmasTree")
 debug_color = Color(0.4, 0.8, 0.3, 0.42)
 
+[node name="ChristmasTree2" type="Area2D" parent="HideSpots" unique_id=427151007]
+position = Vector2(1259, -69)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("14_hide")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideSpots/ChristmasTree2" unique_id=875148055]
+position = Vector2(43, -20)
+shape = SubResource("HideShape_ChristmasTree")
+debug_color = Color(0.4, 0.8, 0.3, 0.42)
+
 [node name="FlowerPot" type="Area2D" parent="HideSpots" unique_id=2032190217]
 position = Vector2(1012.5, -267)
 collision_layer = 4
