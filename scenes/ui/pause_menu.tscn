@@ -36,14 +36,6 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 text = "Resume"
 
-[node name="Restart" type="Button" parent="Center/Panel/Box"]
-unique_name_in_owner = true
-text = "Start again"
-
-[node name="Village" type="Button" parent="Center/Panel/Box"]
-unique_name_in_owner = true
-text = "Back to the village"
-
 [node name="Menu" type="Button" parent="Center/Panel/Box"]
 unique_name_in_owner = true
 text = "Main menu"
@@ -70,69 +62,4 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 script = ExtResource("vol")
 bus = "Sfx"
-
-[node name="Controls" type="GridContainer" parent="Center/Panel/Box"]
-columns = 3
-theme_override_constants/h_separation = 48
-theme_override_constants/v_separation = 2
-
-[node name="Cell00" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = ""
-
-[node name="Cell01" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "Player 1"
-
-[node name="Cell02" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "Player 2"
-
-[node name="Cell10" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "Move"
-
-[node name="Cell11" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "Arrows"
-
-[node name="Cell12" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "W A S D"
-
-[node name="Cell20" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "Sprint"
-
-[node name="Cell21" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = ","
-
-[node name="Cell22" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "Shift"
-
-[node name="Cell30" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "Action"
-
-[node name="Cell31" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "."
-
-[node name="Cell32" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "T"
-
-[node name="Cell40" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "Throw"
-
-[node name="Cell41" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "/"
-
-[node name="Cell42" type="Label" parent="Center/Panel/Box/Controls"]
-theme_override_font_sizes/font_size = 28
-text = "R"
 

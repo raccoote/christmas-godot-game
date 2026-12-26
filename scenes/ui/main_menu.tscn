@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b8fhxgevh7iyu" path="res://code/main_menu.gd" id="s"]
 [ext_resource type="Theme" uid="uid://bwj1fs0s2mr0l" path="res://art/ui_theme.tres" id="theme"]
 [ext_resource type="Script" uid="uid://bf3gt3g0627a7" path="res://code/volume_slider.gd" id="vol"]
+[ext_resource type="Script" path="res://code/rebind_button.gd" id="rb"]
 
 [node name="MainMenu" type="Control" unique_id=519876872]
 layout_mode = 3
@@ -52,6 +53,17 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "New game"
 
+[node name="Back" type="Button" parent="Center/Box" unique_id=9999002]
+layout_mode = 2
+text = "Back"
+visible = false
+unique_name_in_owner = true
+
+[node name="Settings" type="Button" parent="Center/Box" unique_id=9999001]
+layout_mode = 2
+text = "Settings"
+unique_name_in_owner = true
+
 [node name="Quit" type="Button" parent="Center/Box" unique_id=1814835866]
 unique_name_in_owner = true
 layout_mode = 2
@@ -59,6 +71,8 @@ text = "Quit"
 
 [node name="Panel" type="PanelContainer" parent="Center/Box" unique_id=1122148161]
 layout_mode = 2
+visible = false
+unique_name_in_owner = true
 
 [node name="Rows" type="VBoxContainer" parent="Center/Box/Panel" unique_id=1537477506]
 layout_mode = 2
@@ -112,62 +126,121 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Player 2"
 
-[node name="Cell10" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=45235112]
+[node name="MoveUp0" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=9000001]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Move"
+text = "Move Up"
 
-[node name="Cell11" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=110328976]
+[node name="MoveUp1" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=9000002]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Arrows"
+script = ExtResource("rb")
+action = "p1_up"
 
-[node name="Cell12" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=745173461]
+[node name="MoveUp2" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=9000003]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "W A S D"
+script = ExtResource("rb")
+action = "p2_up"
+
+[node name="MoveDown0" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=9000004]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Move Down"
+
+[node name="MoveDown1" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=9000005]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+script = ExtResource("rb")
+action = "p1_down"
+
+[node name="MoveDown2" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=9000006]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+script = ExtResource("rb")
+action = "p2_down"
+
+[node name="MoveLeft0" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=9000007]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Move Left"
+
+[node name="MoveLeft1" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=9000008]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+script = ExtResource("rb")
+action = "p1_left"
+
+[node name="MoveLeft2" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=9000009]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+script = ExtResource("rb")
+action = "p2_left"
+
+[node name="MoveRight0" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=9000010]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Move Right"
+
+[node name="MoveRight1" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=9000011]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+script = ExtResource("rb")
+action = "p1_right"
+
+[node name="MoveRight2" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=9000012]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+script = ExtResource("rb")
+action = "p2_right"
 
 [node name="Cell20" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=1576044524]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Sprint"
 
-[node name="Cell21" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=690976241]
+[node name="Cell21" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=690976241]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = ","
+script = ExtResource("rb")
+action = "p1_sprint"
 
-[node name="Cell22" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=1165206195]
+[node name="Cell22" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=1165206195]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Shift"
+script = ExtResource("rb")
+action = "p2_sprint"
 
 [node name="Cell30" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=9609162]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Action"
 
-[node name="Cell31" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=261877693]
+[node name="Cell31" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=261877693]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "."
+script = ExtResource("rb")
+action = "p1_action"
 
-[node name="Cell32" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=983284321]
+[node name="Cell32" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=983284321]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "T"
+script = ExtResource("rb")
+action = "p2_action"
 
 [node name="Cell40" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=1603847120]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Throw"
 
-[node name="Cell41" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=136979689]
+[node name="Cell41" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=136979689]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "/"
+script = ExtResource("rb")
+action = "p1_throw"
 
-[node name="Cell42" type="Label" parent="Center/Box/Panel/Rows/Controls" unique_id=599575071]
+[node name="Cell42" type="Button" parent="Center/Box/Panel/Rows/Controls" unique_id=599575071]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "R"
+script = ExtResource("rb")
+action = "p2_throw"
